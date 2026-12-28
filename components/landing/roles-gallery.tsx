@@ -1,7 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { useState } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 
 import { useLocalization } from "@/lib/localization"
 
@@ -47,15 +48,60 @@ const roles = [
   },
 ]
 
+// Distance from the centre in slides, wrapped so the carousel loops in both directions.
+const offsetFrom = (index: number, position: number) => {
+  const half = roles.length / 2
+  return ((((index - position + half) % roles.length) + roles.length) % roles.length) - half
+}
+
+const arrowClass =
+  "flex size-11 shrink-0 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rtl:rotate-180"
+
 export function RolesGallery() {
-  const [activeIndex, setActiveIndex] = useState(0)
   const { t } = useLocalization()
+  // position keeps counting up or down, so wrapping never rewinds the slides.
+  const [position, setPosition] = useState(0)
+  const [drag, setDrag] = useState(0)
+  const [dragging, setDragging] = useState(false)
+  const start = useRef(0)
+  const direction = useRef(1)
+
+  const active = ((position % roles.length) + roles.length) % roles.length
+  const role = roles[active]
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId)
+    start.current = event.clientX
+    direction.current = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1
+    setDragging(true)
+  }
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!dragging) return
+    const slideWidth = event.currentTarget.offsetWidth * 0.6
+    setDrag(Math.max(-1, Math.min(1, ((start.current - event.clientX) * direction.current) / slideWidth)))
+  }
+
+  const onPointerEnd = () => {
+    if (!dragging) return
+    if (Math.abs(drag) > 0.15) setPosition((value) => value + Math.sign(drag))
+    setDrag(0)
+    setDragging(false)
+  }
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+    event.preventDefault()
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
+    const step = (event.key === "ArrowRight") !== rtl ? 1 : -1
+    setPosition((value) => value + step)
+  }
 
   return (
     <Section className="border-t bg-muted/20 py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          align="left"
+          align="center"
           eyebrow="TRAVEL SUPPORT"
           title="Employees Travelling With Care."
           description="See how our team prepares and accompanies candidates on their journey from departure to their new workplace in Saudi Arabia."
@@ -63,49 +109,70 @@ export function RolesGallery() {
       </Reveal>
 
       <Reveal>
-        <div className="mt-10 flex flex-col gap-2 md:h-[390px] md:flex-row md:gap-3">
-          {roles.map((role, index) => {
-            const isActive = activeIndex === index
-
+        <div
+          role="group"
+          aria-roledescription="carousel"
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          className="relative mt-10 aspect-[5/4] w-full cursor-grab touch-pan-y select-none overflow-hidden rounded-2xl active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:aspect-[2/1]"
+        >
+          {roles.map((item, index) => {
+            const offset = offsetFrom(index, position + drag)
+            const distance = Math.min(Math.abs(offset), 1)
             return (
-              <button
-                key={role.label}
-                type="button"
-                aria-label={`${t(role.label)}: ${t(role.title)}`}
-                aria-expanded={isActive}
-                aria-controls={`role-gallery-panel-${index}`}
-                onClick={() => setActiveIndex(index)}
-                className={`group relative block w-full shrink-0 overflow-hidden rounded-2xl text-start transition-[height,flex-grow] duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:h-full md:min-w-0 ${isActive ? "h-72 md:flex-[6]" : "h-[76px] md:flex-1"}`}
+              <div
+                key={item.label}
+                aria-hidden={index !== active}
+                className={`absolute left-1/2 top-0 h-full w-[78%] overflow-hidden rounded-2xl sm:w-[60%] ${dragging ? "" : "transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none"} rtl:[--dir:-1]`}
+                style={{
+                  transform: `translateX(calc(-50% + ${offset * 103}% * var(--dir, 1))) scale(${1 - distance * 0.16})`,
+                  opacity: Math.abs(offset) > 1.5 ? 0 : 1 - distance * 0.55,
+                }}
               >
                 <Image
-                  src={role.image}
-                  alt={t(role.alt)}
+                  src={item.image}
+                  alt={t(item.alt)}
                   fill
-                  sizes="(min-width: 768px) 60vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  draggable={false}
+                  sizes="(min-width: 640px) 60vw, 80vw"
+                  className="object-cover"
                 />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/5" />
-
-                <span className={`absolute start-4 top-1/2 -translate-y-1/2 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm md:left-1/2 md:top-5 md:-translate-x-1/2 md:translate-y-0 ${isActive ? "md:hidden" : "md:[writing-mode:vertical-rl] md:rotate-180 md:whitespace-nowrap"}`}>
-                  {t(role.label)}
-                </span>
-
-                <span
-                  id={`role-gallery-panel-${index}`}
-                  className={`absolute inset-x-4 bottom-4 text-white transition-opacity duration-300 sm:inset-x-6 sm:bottom-6 ${isActive ? "opacity-100" : "pointer-events-none opacity-0"}`}
-                  hidden={!isActive}
-                >
-                  <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/75">0{index + 1} / 0{roles.length} · {t(role.label)}</span>
-                  <span className="mt-2 block max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">{t(role.title)}</span>
-                  <span className="mt-2 block max-w-lg text-sm leading-6 text-white/85 sm:text-base">{t(role.description)}</span>
-                </span>
-              </button>
+              </div>
             )
           })}
         </div>
-      </Reveal>
 
-      <p className="mt-4 text-xs text-muted-foreground">{t("Select a panel to explore the roles we support.")}</p>
+        <div aria-live="polite" className="mx-auto mt-6 min-h-32 max-w-xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t(role.label)}</p>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{t(role.title)}</h3>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(role.description)}</p>
+        </div>
+
+        <div className="mt-4 flex items-center justify-center gap-5">
+          <button type="button" aria-label={t("Previous photo")} onClick={() => setPosition((value) => value - 1)} className={arrowClass}>
+            <ChevronLeft className="size-5" />
+          </button>
+          <div className="flex items-center gap-2">
+            {roles.map((item, index) => (
+              <button
+                key={item.label}
+                type="button"
+                aria-label={t("Show photo ${i + 1}", { "i + 1": index + 1 })}
+                aria-current={index === active}
+                onClick={() => setPosition((value) => value + Math.round(offsetFrom(index, value)))}
+                className={`h-2 rounded-full transition-all duration-300 ${index === active ? "w-7 bg-primary" : "w-2 bg-muted-foreground/30"}`}
+              />
+            ))}
+          </div>
+          <button type="button" aria-label={t("Next photo")} onClick={() => setPosition((value) => value + 1)} className={arrowClass}>
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
+      </Reveal>
     </Section>
   )
 }
