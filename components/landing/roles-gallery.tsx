@@ -14,35 +14,51 @@ const roles = [
     title: "Ready for the journey ahead.",
     description: "Candidates arrive at the airport with their luggage and travel papers, ready to fly out.",
     image: "/images/who-we-help-1.webp",
-    alt: "Two candidates with luggage at Addis Ababa Bole International Airport",
+    alt: "Two TrueTouch candidates outside Addis Ababa Bole International Airport",
   },
   {
     label: "Group travel",
     title: "Travelling together, prepared as one team.",
     description: "Matching uniforms make groups easy to find and guide through airport procedures.",
     image: "/images/who-we-help-2.webp",
-    alt: "Group of candidates in matching green uniforms and white shirts",
+    alt: "Three candidates outside an airport terminal",
   },
   {
     label: "Team transfer",
     title: "Organised from the first step.",
     description: "Large groups are gathered and checked in together before their flight.",
     image: "/images/who-we-help-3.webp",
-    alt: "Larger group of candidates in green uniforms outside the airport",
+    alt: "Candidate holding travel documents outside an airport terminal",
   },
   {
     label: "Travel documents",
     title: "Every passport and document in order.",
     description: "Passports and paperwork are checked before candidates set off.",
     image: "/images/who-we-help-4.webp",
-    alt: "Three candidates holding passports and documents at the airport",
+    alt: "Group of candidates in green uniforms beside an airport bus",
   },
   {
     label: "Arrival support",
     title: "Supported at every airport step.",
     description: "From the terminal to the gate, our team keeps candidates informed as they travel.",
     image: "/images/who-we-help-5.webp",
-    alt: "Five candidates in blue headscarves in front of the airport terminal",
+    alt: "Candidate standing outside an airport terminal",
+  },
+  {
+    image: "/images/who-we-help-6.webp",
+    alt: "Two candidates in TrueTouch shirts outside an airport",
+  },
+  {
+    image: "/images/who-we-help-7.webp",
+    alt: "Two candidates outside an airport terminal",
+  },
+  {
+    image: "/images/who-we-help-8.webp",
+    alt: "Group of candidates in green uniforms outside an airport",
+  },
+  {
+    image: "/images/who-we-help-9.webp",
+    alt: "Candidate holding a passport outside an airport terminal",
   },
 ]
 
