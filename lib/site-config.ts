@@ -15,11 +15,9 @@ export const siteConfig = {
 
   // Footer social icons. Keys: facebook, instagram, linkedin, twitter, youtube, telegram, whatsapp, tiktok
   socials: [
-    { label: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
-    { label: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
-    { label: "LinkedIn", href: "https://www.linkedin.com", icon: "linkedin" },
-    { label: "TikTok", href: "https://www.tiktok.com", icon: "tiktok" },
-    { label: "YouTube", href: "https://www.youtube.com", icon: "youtube" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1AE5b7DfHJ/", icon: "facebook" },
+    { label: "Instagram", href: "https://www.instagram.com/truetouchf.e.a?jplx=MTlrOTJxNmRuZ3gzaA==", icon: "instagram" },
+    { label: "TikTok", href: "https://www.tiktok.com/@truetouchfea?_r=1&_t=ZS-9CbZGQIjwg8", icon: "tiktok" },
   ] as { label: string; href: string; icon: "facebook" | "instagram" | "linkedin" | "twitter" | "youtube" | "telegram" | "whatsapp" | "tiktok" }[],
 }
 
