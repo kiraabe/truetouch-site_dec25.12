@@ -6,8 +6,8 @@ import { PaginationNav } from "@/components/landing/pagination-nav"
 import { Section } from "@/components/landing/section"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { CandidateCard } from "@/components/shadcn-space/blocks/product-category-04/candidate-card"
 import { CandidateProfileDialog } from "@/components/shadcn-space/blocks/product-category-04/candidate-profile-dialog"
-import { ProductCard } from "@/components/shadcn-space/blocks/product-listing-01/product-card"
 import DropdownMenu08, {
   matchesCandidateSearch,
   type CandidateSearchState,
@@ -150,7 +150,7 @@ export default function CandidatesPage() {
             ))}
           {!loading &&
             pageItems.map((candidate) => (
-              <ProductCard key={candidate.id} candidate={candidate} onSelect={setSelected} />
+              <CandidateCard key={candidate.id} candidate={candidate} onSelect={setSelected} />
             ))}
         </div>
 

@@ -9,8 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
 import type { CandidateSummary, Paginated } from "@/lib/api";
+import { CandidateCard } from "./candidate-card";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
-import { ProductCard } from "@/components/shadcn-space/blocks/product-listing-01/product-card";
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 const HOME_PREVIEW_COUNT = 4;
@@ -70,7 +70,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
                     ease,
                   }}
                 >
-                  <ProductCard candidate={candidate} onSelect={setSelected} />
+                  <CandidateCard candidate={candidate} onSelect={setSelected} />
                 </motion.div>
               ))}
             </div>
