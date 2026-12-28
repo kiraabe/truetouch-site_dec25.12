@@ -14,6 +14,14 @@ export function CandidateCard({
   onSelect: (candidate: CandidateSummary) => void
 }) {
   const { t } = useLocalization()
+  const visibleSkills = candidate.skills.slice(0, 3)
+  const extraSkills = candidate.skills.length - visibleSkills.length
+  const tags = [
+    ...visibleSkills,
+    ...(extraSkills > 0 ? [`+${extraSkills}`] : []),
+    candidate.gender,
+    candidate.religion,
+  ].filter((tag): tag is string => Boolean(tag?.trim()))
 
   return (
     <button
@@ -49,6 +57,18 @@ export function CandidateCard({
           <Plus className="size-4" />
         </span>
       </span>
+      {tags.length > 0 && (
+        <span className="flex w-full flex-wrap gap-1.5">
+          {tags.map((tag, index) => (
+            <span
+              key={`${tag}-${index}`}
+              className="rounded-full border border-border bg-neutral-100 px-2.5 py-0.5 text-xs text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
+            >
+              {tag}
+            </span>
+          ))}
+        </span>
+      )}
     </button>
   )
 }
