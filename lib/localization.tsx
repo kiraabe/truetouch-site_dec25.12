@@ -131,7 +131,7 @@ const amharic: Record<string, string> = {
   "Construction Trade": "የግንባታ ሙያ",
   "TRAVEL SUPPORT": "የጉዞ ድጋፍ",
   "Employees Travelling With Care.": "ሠራተኞች በእንክብካቤ ይጓዛሉ።",
-  "See how our team prepares and accompanies candidates on their journey from departure to their new workplace in Saudi Arabia.": "ቡድናችን እጩዎችን ከመነሻ እስከ ሳዑዲ አረቢያ የሥራ ቦታቸው እንዴት እንደሚያዘጋጅ ይመልከቱ።",
+  "See how our team prepares and supports candidates throughout their journey to their new workplace.": "ቡድናችን እጩዎችን ወደ አዲሱ የሥራ ቦታቸው በሚያደርጉት ጉዞ እንዴት እንደሚያዘጋጅና እንደሚደግፋቸው ይመልከቱ።",
   "Airport departure": "ከአየር ማረፊያ መነሻ",
   "Ready for the journey ahead.": "ለጉዞው ዝግጁ ናቸው።",
   "Candidates arrive at the airport with their luggage and travel papers, ready to fly out.": "እጩዎች ሻንጣቸውንና ሰነዶቻቸውን ይዘው ለበረራ ዝግጁ ሆነው ይደርሳሉ።",

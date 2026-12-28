@@ -120,7 +120,7 @@ export const arabic: Record<string, string> = {
 
   "TRAVEL SUPPORT": "دعم السفر",
   "Employees Travelling With Care.": "موظفون يسافرون برعاية.",
-  "See how our team prepares and accompanies candidates on their journey from departure to their new workplace in Saudi Arabia.": "تعرّف كيف يجهّز فريقنا المرشحين ويرافقهم من المغادرة حتى موقع عملهم الجديد في السعودية.",
+  "See how our team prepares and supports candidates throughout their journey to their new workplace.": "تعرّف كيف يجهّز فريقنا المرشحين ويدعمهم طوال رحلتهم إلى مكان عملهم الجديد.",
   "Airport departure": "المغادرة من المطار",
   "Ready for the journey ahead.": "جاهزون للرحلة القادمة.",
   "Candidates arrive at the airport with their luggage and travel papers, ready to fly out.": "يصل المرشحون إلى المطار بأمتعتهم وأوراقهم جاهزين للسفر.",

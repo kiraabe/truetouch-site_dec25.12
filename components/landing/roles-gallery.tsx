@@ -116,7 +116,7 @@ export function RolesGallery() {
             align="center"
             eyebrow="TRAVEL SUPPORT"
             title="Employees Travelling With Care."
-            description="See how our team prepares and accompanies candidates on their journey from departure to their new workplace in Saudi Arabia."
+            description="See how our team prepares and supports candidates throughout their journey to their new workplace."
           />
         </Reveal>
       </div>
