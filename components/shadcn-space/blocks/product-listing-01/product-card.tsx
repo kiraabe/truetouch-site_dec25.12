@@ -1,6 +1,7 @@
 "use client";
 
 import "flag-icons/css/flag-icons.min.css";
+import { Info, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -55,28 +56,42 @@ export function ProductCard({ candidate, onSelect, className }: ProductCardProps
         />
       </div>
       <CardContent className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex flex-col gap-2">
-          {profession && <span className="text-sm text-muted-foreground">{profession}</span>}
-          <p className="line-clamp-1 text-lg font-medium text-foreground">{full_name}</p>
-          {skills.length > 0 && (
-            <ul className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <li key={skill} className="rounded-full border bg-muted/40 px-3 py-1 text-xs font-medium text-foreground">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-2">
+            {profession && <span className="text-sm text-muted-foreground">{profession}</span>}
+            <p className="line-clamp-1 text-lg font-medium text-foreground">{full_name}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="size-8 rounded-full cursor-pointer"
+              aria-label={t("View ${candidate.name} profile", { "candidate.name": full_name })}
+              onClick={() => onSelect(candidate)}
+            >
+              <Info className="size-4" />
+            </Button>
+            <Button
+              type="button"
+              size="icon"
+              className="size-8 rounded-full cursor-pointer"
+              aria-label={t("View ${candidate.name} profile", { "candidate.name": full_name })}
+              onClick={() => onSelect(candidate)}
+            >
+              <Plus className="size-4" />
+            </Button>
+          </div>
         </div>
-        {/* The ::after overlay makes the whole card open the profile. */}
-        <Button
-          type="button"
-          className="mt-auto h-10 w-full cursor-pointer after:absolute after:inset-0 after:z-20"
-          aria-label={t("View ${candidate.name} profile", { "candidate.name": full_name })}
-          onClick={() => onSelect(candidate)}
-        >
-          {t("View profile")}
-        </Button>
+        {skills.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <li key={skill} className="rounded-full border bg-muted/40 px-3 py-1 text-xs font-medium text-foreground">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        )}
       </CardContent>
     </Card>
   );
