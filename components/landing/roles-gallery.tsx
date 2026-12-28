@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 
 import { useLocalization } from "@/lib/localization"
 
@@ -54,6 +54,8 @@ const offsetFrom = (index: number, position: number) => {
   return ((((index - position + half) % roles.length) + roles.length) % roles.length) - half
 }
 
+const AUTO_SLIDE_MS = 2500
+
 const arrowClass =
   "flex size-11 shrink-0 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rtl:rotate-180"
 
@@ -65,6 +67,14 @@ export function RolesGallery() {
   const [dragging, setDragging] = useState(false)
   const start = useRef(0)
   const direction = useRef(1)
+  const [paused, setPaused] = useState(false)
+
+  // Restarts after every change, so a manual click also gets the full delay.
+  useEffect(() => {
+    if (paused || dragging || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setTimeout(() => setPosition((value) => value + 1), AUTO_SLIDE_MS)
+    return () => window.clearTimeout(timer)
+  }, [position, paused, dragging])
 
   const active = ((position % roles.length) + roles.length) % roles.length
   const role = roles[active]
@@ -110,6 +120,10 @@ export function RolesGallery() {
 
       <Reveal>
         <div
+          onPointerEnter={(event) => event.pointerType === "mouse" && setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+        >
+        <div
           role="group"
           aria-roledescription="carousel"
           tabIndex={0}
@@ -127,7 +141,7 @@ export function RolesGallery() {
               <div
                 key={item.label}
                 aria-hidden={index !== active}
-                className={`absolute left-1/2 top-0 h-full w-[78%] overflow-hidden rounded-2xl sm:w-[60%] ${dragging ? "" : "transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none"} rtl:[--dir:-1]`}
+                className={`absolute left-1/2 top-0 h-full w-[78%] overflow-hidden rounded-2xl sm:w-[60%] ${dragging ? "" : "transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none"} rtl:[--dir:-1]`}
                 style={{
                   transform: `translateX(calc(-50% + ${offset * 103}% * var(--dir, 1))) scale(${1 - distance * 0.16})`,
                   opacity: Math.abs(offset) > 1.5 ? 0 : 1 - distance * 0.55,
@@ -145,8 +159,9 @@ export function RolesGallery() {
             )
           })}
         </div>
+        </div>
 
-        <div aria-live="polite" className="mx-auto mt-6 min-h-32 max-w-xl text-center">
+        <div aria-live={paused ? "polite" : "off"} className="mx-auto mt-6 min-h-32 max-w-xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t(role.label)}</p>
           <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{t(role.title)}</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(role.description)}</p>
