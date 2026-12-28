@@ -1,13 +1,11 @@
 "use client"
 
 import Image from "next/image"
-import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
+import { useEffect, useRef } from "react"
 
 import { useLocalization } from "@/lib/localization"
 
 import { Reveal } from "./motion"
-import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
 
 const roles = [
@@ -48,146 +46,85 @@ const roles = [
   },
 ]
 
-// Distance from the centre in slides, wrapped so the carousel loops in both directions.
-const offsetFrom = (index: number, position: number) => {
-  const half = roles.length / 2
-  return ((((index - position + half) % roles.length) + roles.length) % roles.length) - half
-}
-
-const AUTO_SLIDE_MS = 2500
-
-const arrowClass =
-  "flex size-11 shrink-0 items-center justify-center rounded-full border bg-background transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rtl:rotate-180"
+// Ring geometry in pixels at full size. The whole ring is scaled down on narrow screens.
+const CARD_COUNT = 24
+const RADIUS = 417
+const TILT = -13
+const FULL_WIDTH = 1100
 
 export function RolesGallery() {
   const { t } = useLocalization()
-  // position keeps counting up or down, so wrapping never rewinds the slides.
-  const [position, setPosition] = useState(0)
-  const [drag, setDrag] = useState(0)
-  const [dragging, setDragging] = useState(false)
-  const start = useRef(0)
-  const direction = useRef(1)
-  const [paused, setPaused] = useState(false)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const ringRef = useRef<HTMLDivElement>(null)
 
-  // Restarts after every change, so a manual click also gets the full delay.
   useEffect(() => {
-    if (paused || dragging || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const timer = window.setTimeout(() => setPosition((value) => value + 1), AUTO_SLIDE_MS)
-    return () => window.clearTimeout(timer)
-  }, [position, paused, dragging])
+    const track = trackRef.current
+    const stage = stageRef.current
+    const ring = ringRef.current
+    if (!track || !stage || !ring) return
 
-  const active = ((position % roles.length) + roles.length) % roles.length
-  const role = roles[active]
+    const smoothing = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.1
+    let angle = 0
+    let frame = 0
 
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId)
-    start.current = event.clientX
-    direction.current = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1
-    setDragging(true)
-  }
+    // Scrolling through the track turns the ring once.
+    const render = () => {
+      const distance = track.offsetHeight - stage.offsetHeight
+      const progress = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / distance))
+      const target = progress * 360
+      angle += (target - angle) * smoothing
+      const scale = Math.min(1.1, stage.clientWidth / FULL_WIDTH)
+      ring.style.transform = `scale3d(${scale}, ${scale}, ${scale}) rotateX(${TILT}deg) rotateY(${angle}deg)`
+      frame = Math.abs(target - angle) > 0.05 ? requestAnimationFrame(render) : 0
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(render)
+    }
 
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (!dragging) return
-    const slideWidth = event.currentTarget.offsetWidth * 0.6
-    setDrag(Math.max(-1, Math.min(1, ((start.current - event.clientX) * direction.current) / slideWidth)))
-  }
-
-  const onPointerEnd = () => {
-    if (!dragging) return
-    if (Math.abs(drag) > 0.15) setPosition((value) => value + Math.sign(drag))
-    setDrag(0)
-    setDragging(false)
-  }
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
-    event.preventDefault()
-    const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
-    const step = (event.key === "ArrowRight") !== rtl ? 1 : -1
-    setPosition((value) => value + step)
-  }
+    render()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+    }
+  }, [])
 
   return (
-    <Section className="border-t bg-muted/20 py-20 sm:py-24">
-      <Reveal>
-        <SectionHeading
-          align="center"
-          eyebrow="TRAVEL SUPPORT"
-          title="Employees Travelling With Care."
-          description="See how our team prepares and accompanies candidates on their journey from departure to their new workplace in Saudi Arabia."
-        />
-      </Reveal>
+    <section className="border-t bg-background pt-20 sm:pt-24">
+      <div className="mx-auto max-w-3xl px-6">
+        <Reveal>
+          <SectionHeading
+            align="center"
+            eyebrow="TRAVEL SUPPORT"
+            title="Employees Travelling With Care."
+            description="See how our team prepares and accompanies candidates on their journey from departure to their new workplace in Saudi Arabia."
+          />
+        </Reveal>
+      </div>
 
-      <Reveal>
-        <div
-          onPointerEnter={(event) => event.pointerType === "mouse" && setPaused(true)}
-          onPointerLeave={() => setPaused(false)}
-        >
-        <div
-          role="group"
-          aria-roledescription="carousel"
-          tabIndex={0}
-          onKeyDown={onKeyDown}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          className="relative mt-10 aspect-[5/4] w-full cursor-grab touch-pan-y select-none overflow-hidden rounded-2xl active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:aspect-[2/1]"
-        >
-          {roles.map((item, index) => {
-            const offset = offsetFrom(index, position + drag)
-            const distance = Math.min(Math.abs(offset), 1)
-            return (
-              <div
-                key={item.label}
-                aria-hidden={index !== active}
-                className={`absolute left-1/2 top-0 h-full w-[78%] overflow-hidden rounded-2xl sm:w-[60%] ${dragging ? "" : "transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none"} rtl:[--dir:-1]`}
-                style={{
-                  transform: `translateX(calc(-50% + ${offset * 103}% * var(--dir, 1))) scale(${1 - distance * 0.16})`,
-                  opacity: Math.abs(offset) > 1.5 ? 0 : 1 - distance * 0.55,
-                }}
-              >
-                <Image
-                  src={item.image}
-                  alt={t(item.alt)}
-                  fill
-                  draggable={false}
-                  sizes="(min-width: 640px) 60vw, 80vw"
-                  className="object-cover"
-                />
-              </div>
-            )
-          })}
-        </div>
-        </div>
-
-        <div aria-live={paused ? "polite" : "off"} className="mx-auto mt-6 min-h-32 max-w-xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t(role.label)}</p>
-          <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{t(role.title)}</h3>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(role.description)}</p>
-        </div>
-
-        <div className="mt-4 flex items-center justify-center gap-5">
-          <button type="button" aria-label={t("Previous photo")} onClick={() => setPosition((value) => value - 1)} className={arrowClass}>
-            <ChevronLeft className="size-5" />
-          </button>
-          <div className="flex items-center gap-2">
-            {roles.map((item, index) => (
-              <button
-                key={item.label}
-                type="button"
-                aria-label={t("Show photo ${i + 1}", { "i + 1": index + 1 })}
-                aria-current={index === active}
-                onClick={() => setPosition((value) => value + Math.round(offsetFrom(index, value)))}
-                className={`h-2 rounded-full transition-all duration-300 ${index === active ? "w-7 bg-primary" : "w-2 bg-muted-foreground/30"}`}
-              />
-            ))}
+      <div ref={trackRef} className="h-[300vh]">
+        <div ref={stageRef} dir="ltr" className="sticky top-0 h-screen overflow-hidden [perspective:4000px]">
+          <div ref={ringRef} className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]">
+            {Array.from({ length: CARD_COUNT }, (_, index) => {
+              const role = roles[index % roles.length]
+              const repeat = index >= roles.length
+              return (
+                <div
+                  key={index}
+                  aria-hidden={repeat}
+                  className="absolute -left-[112.5px] -top-[75px] h-[150px] w-[225px] overflow-hidden rounded-lg"
+                  style={{ transform: `rotateY(${(index * 360) / CARD_COUNT + 90}deg) translateX(${RADIUS}px)` }}
+                >
+                  <Image src={role.image} alt={repeat ? "" : t(role.alt)} fill sizes="225px" className="object-cover" />
+                </div>
+              )
+            })}
           </div>
-          <button type="button" aria-label={t("Next photo")} onClick={() => setPosition((value) => value + 1)} className={arrowClass}>
-            <ChevronRight className="size-5" />
-          </button>
         </div>
-      </Reveal>
-    </Section>
+      </div>
+    </section>
   )
 }
