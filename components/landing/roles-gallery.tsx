@@ -48,9 +48,9 @@ const roles = [
 
 // Ring geometry in pixels at full size. The whole ring is scaled down on narrow screens.
 const CARD_COUNT = 24
-const RADIUS = 417
+const RADIUS = 480
 const TILT = -13
-const FULL_WIDTH = 1100
+const FULL_WIDTH = 1300
 
 export function RolesGallery() {
   const { t } = useLocalization()
@@ -74,7 +74,7 @@ export function RolesGallery() {
       const progress = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / distance))
       const target = progress * 360
       angle += (target - angle) * smoothing
-      const scale = Math.min(1.1, stage.clientWidth / FULL_WIDTH)
+      const scale = Math.max(0.55, Math.min(1.1, stage.clientWidth / FULL_WIDTH))
       ring.style.transform = `scale3d(${scale}, ${scale}, ${scale}) rotateX(${TILT}deg) rotateY(${angle}deg)`
       frame = Math.abs(target - angle) > 0.05 ? requestAnimationFrame(render) : 0
     }
@@ -115,10 +115,10 @@ export function RolesGallery() {
                 <div
                   key={index}
                   aria-hidden={repeat}
-                  className="absolute -left-[112.5px] -top-[75px] h-[150px] w-[225px] overflow-hidden rounded-lg"
+                  className="absolute -left-[150px] -top-[100px] h-[200px] w-[300px] overflow-hidden rounded-lg"
                   style={{ transform: `rotateY(${(index * 360) / CARD_COUNT + 90}deg) translateX(${RADIUS}px)` }}
                 >
-                  <Image src={role.image} alt={repeat ? "" : t(role.alt)} fill sizes="225px" className="object-cover" />
+                  <Image src={role.image} alt={repeat ? "" : t(role.alt)} fill sizes="300px" className="object-cover" />
                 </div>
               )
             })}
