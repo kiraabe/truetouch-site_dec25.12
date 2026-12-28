@@ -9,10 +9,10 @@ import { Item, Reveal, Stagger } from "./motion"
 
 const features = [
   { image: "/images/industry-domestic-housekeeping.webp", title: "Domestic Helpers & Housekeeping", icon: House },
-  { image: "/images/industry-childcare.webp", title: "Childcare & Caregiving", icon: Baby },
+  { image: "/images/industry-childcare-grid.webp", title: "Childcare & Caregiving", icon: Baby },
   { image: "/images/industry-culinary.webp", title: "Culinary Professionals", icon: ChefHat },
-  { image: "/images/industry-healthcare.webp", title: "Healthcare", icon: HeartPulse },
-  { image: "/images/industry-elderly-care.webp", title: "Elderly Care", icon: HeartHandshake },
+  { image: "/images/industry-healthcare-grid.webp", title: "Healthcare", icon: HeartPulse },
+  { image: "/images/industry-elderly-care-grid.webp", title: "Elderly Care", icon: HeartHandshake },
   { image: "/images/industry-transport-logistics.webp", title: "Transport & Logistics", icon: Truck },
   { image: "/images/industry-security.webp", title: "Security Services", icon: ShieldCheck },
   { image: "/images/industry-construction.webp", title: "Construction Trades", icon: HardHat },
