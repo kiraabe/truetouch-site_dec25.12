@@ -113,6 +113,10 @@ export const arabic: Record<string, string> = {
   "Healthcare": "الرعاية الصحية",
   "Elderly Care": "رعاية المسنين",
   "Commercial Services": "الخدمات التجارية",
+  "Transport & Logistics": "النقل والخدمات اللوجستية",
+  "Security Services": "خدمات الأمن",
+  "Construction Trades": "مهن البناء",
+  "Construction Trade": "مهنة البناء",
 
   "TRAVEL SUPPORT": "دعم السفر",
   "Employees Travelling With Care.": "موظفون يسافرون برعاية.",
