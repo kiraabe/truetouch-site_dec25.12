@@ -139,6 +139,7 @@ export const arabic: Record<string, string> = {
   "Five candidates in blue headscarves in front of the airport terminal": "خمس مرشحات بأغطية رأس زرقاء أمام صالة المطار",
   "Select a panel to explore the roles we support.": "اختر لوحة لاستعراض الوظائف التي ندعمها.",
 
+  "View profile": "عرض الملف الشخصي",
   "AVAILABLE CANDIDATES": "المرشحون المتاحون",
   "Meet Our Candidates": "تعرّف على مرشحينا",
   "Browse by profession, then tell us who you need.": "تصفّح حسب المهنة وأخبرنا بمن تحتاج.",

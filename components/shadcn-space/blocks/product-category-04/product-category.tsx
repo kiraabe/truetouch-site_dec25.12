@@ -11,9 +11,9 @@ import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
 import type { CandidateSummary, Paginated } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { DbImage } from "@/components/ui/db-image";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
 import { SectionHeading } from "@/components/landing/section-heading";
+import { ProductCard } from "@/components/shadcn-space/blocks/product-listing-01/product-card";
 import DropdownMenu08, {
   matchesCandidateSearch,
   type CandidateSearchState,
@@ -23,15 +23,6 @@ import DropdownMenu09, {
   matchesCandidateFilters,
   type CandidateFilters,
 } from "@/components/shadcn-space/dropdown-menu/dropdown-menu-09";
-
-interface Candidate {
-  id: string;
-  name: string;
-  profession: string;
-  detail: string;
-  image: string;
-  source: CandidateSummary;
-}
 
 type SortOption = "name-asc" | "name-desc" | "profession-asc";
 
@@ -53,49 +44,6 @@ const loadCandidates = (locale: Locale) => {
   }, locale);
 };
 
-const CandidateCardButton = ({
-  candidate,
-  onSelect,
-}: {
-  candidate: Candidate;
-  onSelect: (source: CandidateSummary) => void;
-}) => {
-  const { t } = useLocalization();
-  const content = (
-    <>
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
-        <DbImage
-          src={candidate.image}
-          alt={candidate.name}
-          hideIfBroken
-          className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
-        />
-      </div>
-      <div className="text-center">
-        <p className="text-base font-medium text-foreground">
-          {candidate.name}
-        </p>
-        {candidate.detail && (
-          <p className="line-clamp-2 text-sm text-muted-foreground">
-            {candidate.detail}
-          </p>
-        )}
-      </div>
-    </>
-  );
-
-  return (
-    <button
-      type="button"
-      onClick={() => onSelect(candidate.source)}
-      aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.name })}
-      className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      {content}
-    </button>
-  );
-};
-
 const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> | null } = {}) => {
   const { locale, t } = useLocalization();
   const [search, setSearch] = useState<CandidateSearchState>({
@@ -110,33 +58,20 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
   const { data, loading, error } = useApi(() => loadCandidates(locale), [locale], initial);
 
   const all: CandidateSummary[] = data?.data ?? [];
-  const live: Candidate[] = all.map((c) => ({
-    id: c.id,
-    name: c.full_name,
-    profession: c.profession?.trim() ?? "",
-    detail: [
-      c.profession,
-      c.nationality,
-      c.location,
-      c.skills.length ? c.skills.join(", ") : null,
-    ]
-      .filter((value): value is string => Boolean(value?.trim()))
-      .join(" · "),
-    image: c.profile_picture_url,
-    source: c,
-  }));
-
-  const visible = live
+  const visible = all
     .filter(
       (c) =>
-        matchesCandidateFilters(c.source, filters) &&
-        matchesCandidateSearch(c.source, search),
+        matchesCandidateFilters(c, filters) &&
+        matchesCandidateSearch(c, search),
     )
     .sort((a, b) => {
-      if (sort === "name-desc") return b.name.localeCompare(a.name);
+      if (sort === "name-desc") return b.full_name.localeCompare(a.full_name);
       if (sort === "profession-asc")
-        return a.profession.localeCompare(b.profession) || a.name.localeCompare(b.name);
-      return a.name.localeCompare(b.name);
+        return (
+          (a.profession ?? "").localeCompare(b.profession ?? "") ||
+          a.full_name.localeCompare(b.full_name)
+        );
+      return a.full_name.localeCompare(b.full_name);
     });
 
   return (
@@ -194,7 +129,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {loading &&
                 Array.from({ length: HOME_PREVIEW_COUNT }, (_, i) => (
-                  <Skeleton key={i} className="aspect-[3/4] w-full rounded-xl" />
+                  <Skeleton key={i} className="aspect-[3/5] w-full rounded-2xl" />
                 ))}
               {visible.slice(0, HOME_PREVIEW_COUNT).map((candidate, index) => (
                 <motion.div
@@ -206,12 +141,8 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
                     delay: 0.2 + Math.min(index, 4) * 0.1,
                     ease,
                   }}
-                  className="group"
                 >
-                  <CandidateCardButton
-                    candidate={candidate}
-                    onSelect={setSelected}
-                  />
+                  <ProductCard candidate={candidate} onSelect={setSelected} />
                 </motion.div>
               ))}
             </div>
@@ -222,7 +153,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
             )}
             {!loading && !error && visible.length === 0 && (
               <p className="py-12 text-center text-sm text-muted-foreground" role="status">
-                {live.length === 0
+                {all.length === 0
                   ? t("No candidates are currently available.")
                   : t("No candidates match your search.")}
               </p>

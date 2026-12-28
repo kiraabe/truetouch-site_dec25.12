@@ -149,6 +149,7 @@ const amharic: Record<string, string> = {
   "From the terminal to the gate, our team keeps candidates informed as they travel.": "ከተርሚናል እስከ በር ቡድናችን እጩዎችን እየመራ ያግዛል።",
   "Five candidates in blue headscarves in front of the airport terminal": "በተርሚናሉ ፊት ሰማያዊ መሸፈኛ የለበሱ አምስት እጩዎች",
   "Select a panel to explore the roles we support.": "የምንደግፋቸውን ሥራዎች ለማየት አንዱን ይምረጡ።",
+  "View profile": "መገለጫ ይመልከቱ",
   "AVAILABLE CANDIDATES": "ያሉ እጩዎች",
   "Meet Our Candidates": "እጩዎቻችንን ይተዋወቁ",
   "Browse by profession, then tell us who you need.": "በሙያ ይመልከቱ እና ማንን እንደሚፈልጉ ይንገሩን።",

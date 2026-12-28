@@ -5,9 +5,9 @@ import * as React from "react"
 import { PaginationNav } from "@/components/landing/pagination-nav"
 import { Section } from "@/components/landing/section"
 import { Button } from "@/components/ui/button"
-import { DbImage } from "@/components/ui/db-image"
 import { Skeleton } from "@/components/ui/skeleton"
 import { CandidateProfileDialog } from "@/components/shadcn-space/blocks/product-category-04/candidate-profile-dialog"
+import { ProductCard } from "@/components/shadcn-space/blocks/product-listing-01/product-card"
 import DropdownMenu08, {
   matchesCandidateSearch,
   type CandidateSearchState,
@@ -31,16 +31,6 @@ const sortOptions: { value: SortOption; label: string }[] = [
   { value: "name-desc", label: "Name (Z–A)" },
   { value: "profession-asc", label: "Profession (A–Z)" },
 ]
-
-const candidateDetail = (candidate: CandidateSummary) =>
-  [
-    candidate.profession,
-    candidate.nationality,
-    candidate.location,
-    candidate.skills.length ? candidate.skills.join(", ") : null,
-  ]
-    .filter((value): value is string => Boolean(value?.trim()))
-    .join(" · ")
 
 export default function CandidatesPage() {
   const { locale, t } = useLocalization()
@@ -156,33 +146,11 @@ export default function CandidatesPage() {
         <div aria-busy={loading} className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {loading &&
             Array.from({ length: PAGE_SIZE }, (_, index) => (
-              <Skeleton key={index} className="aspect-[3/4] w-full rounded-xl" />
+              <Skeleton key={index} className="aspect-[3/5] w-full rounded-2xl" />
             ))}
           {!loading &&
             pageItems.map((candidate) => (
-              <div key={candidate.id} className="group">
-                <button
-                  type="button"
-                  onClick={() => setSelected(candidate)}
-                  aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.full_name })}
-                  className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
-                    <DbImage
-                      src={candidate.profile_picture_url}
-                      alt={candidate.full_name}
-                      hideIfBroken
-                      className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p className="text-base font-medium text-foreground">{candidate.full_name}</p>
-                    {candidateDetail(candidate) && (
-                      <p className="line-clamp-2 text-sm text-muted-foreground">{candidateDetail(candidate)}</p>
-                    )}
-                  </div>
-                </button>
-              </div>
+              <ProductCard key={candidate.id} candidate={candidate} onSelect={setSelected} />
             ))}
         </div>
 

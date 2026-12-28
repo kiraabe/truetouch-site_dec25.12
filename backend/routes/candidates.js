@@ -4,6 +4,7 @@ const db = require('../lib/db');
 const config = require('../lib/config');
 const { resolveFileUrl } = require('../lib/fileUrl');
 const { parseList } = require('../lib/parse');
+const { countryCode } = require('../lib/countryCode');
 const { UUID_RE, asyncHandler, clampInt } = require('../lib/http');
 const { arabicFor, wantsArabic } = require('../lib/translation/store');
 const { agreeAr, nationalityAr } = require('../lib/translation/glossary-ar');
@@ -40,6 +41,7 @@ function shapeListItem(r, ar) {
     preferred_work_country: ar(r.preferred_work_country),
     religion: ar(r.religion),
     nationality: nationalityAr(r.nationality, r.gender, ar),
+    nationality_code: countryCode(r.nationality),
     gender: ar(r.gender),
     age: r.age,
     status: r.status,

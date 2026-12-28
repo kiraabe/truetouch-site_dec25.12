@@ -69,6 +69,7 @@ export interface CandidateSummary {
   preferred_work_country: string | null
   religion: string | null
   nationality: string | null
+  nationality_code: string | null
   gender: string | null
   age: number | null
   status: string
