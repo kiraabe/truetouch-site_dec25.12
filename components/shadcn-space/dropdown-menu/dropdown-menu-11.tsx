@@ -151,6 +151,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
   const handleLocaleChange = (value: string) => {
     if (value === "EN" || value === "AR" || value === "AM") {
       setLocale(value as Locale);
+      setOpen(false);
     }
   };
 
