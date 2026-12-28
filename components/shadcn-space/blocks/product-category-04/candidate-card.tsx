@@ -52,7 +52,7 @@ export function CandidateCard({
           <span className="block truncate text-base text-foreground">{candidate.full_name}</span>
           <span className="block truncate text-base font-medium text-foreground">{candidate.profession}</span>
         </span>
-        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-foreground text-background">
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#A9C731] text-neutral-900">
           <Plus className="size-4" />
         </span>
       </span>
