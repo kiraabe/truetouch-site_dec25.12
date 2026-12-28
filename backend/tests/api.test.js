@@ -113,7 +113,7 @@ test('candidate detail shapes skills, languages and cv', async () => {
   assert.equal(status, 200);
   assert.deepEqual(body.skills, ['Skilled', 'Semi-skilled']);
   assert.deepEqual(body.languages, ['English']);
-  assert.equal(body.cv_url, 'https://files.example.com/uploads/candidates/cvs/cv.pdf');
+  assert.equal(body.cv_url, '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
   assert.equal('passport_number' in body, false);
 });
 

@@ -1,8 +1,10 @@
 'use strict';
 const router = require('express').Router();
+const rateLimit = require('express-rate-limit');
+const { generateCandidateCv } = require('../lib/candidateCv');
 const db = require('../lib/db');
 const config = require('../lib/config');
-const { resolveFileUrl } = require('../lib/fileUrl');
+const { resolveFileUrl, directFileUrl } = require('../lib/fileUrl');
 const { parseList } = require('../lib/parse');
 const { countryCode } = require('../lib/countryCode');
 const { UUID_RE, asyncHandler, clampInt } = require('../lib/http');
@@ -10,7 +12,6 @@ const { arabicFor, wantsArabic } = require('../lib/translation/store');
 const { agreeAr, nationalityAr } = require('../lib/translation/glossary-ar');
 
 const PHOTO_DIR = 'candidates/profile_pictures';
-const CV_DIR = 'candidates/cvs';
 
 // Only candidates the admin marks "available" and that have a photo are public.
 const PUBLIC_LIST = `profile_picture IS NOT NULL AND TRIM(profile_picture) <> '' AND LOWER(TRIM(status)) = 'available'`;
@@ -24,7 +25,7 @@ const LIST_COLUMNS = `
   COALESCE(EXTRACT(YEAR FROM age(date_of_birth))::int, age) AS age`;
 
 const DETAIL_COLUMNS = `${LIST_COLUMNS},
-  marital_status, education_level, language_skills, city, country, resume_url`;
+  marital_status, education_level, language_skills, city, country`;
 
 const listTexts = (r) => [
   r.profession, r.location, r.preferred_work_country, r.religion, r.nationality, r.gender,
@@ -145,8 +146,35 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
     languages: languages.map((language) => ar(language)),
     city: ar(r.city),
     country: ar(r.country),
-    cv_url: config.exposeCandidateCv ? resolveFileUrl(r.resume_url, CV_DIR) : null,
+    cv_url: config.exposeCandidateCv ? `/api/candidates/${r.id}/cv` : null,
   });
+}));
+
+const cvLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false });
+
+// GET /api/candidates/:id/cv  PDF built from the saved record. The CV is always in English.
+router.get('/candidates/:id/cv', cvLimiter, asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!config.exposeCandidateCv || !UUID_RE.test(id)) return res.status(404).json({ error: 'CV not found' });
+
+  const { rows } = await db.query(
+    `SELECT ${DETAIL_COLUMNS} FROM candidates
+     WHERE candidate_id = $1 AND LOWER(TRIM(status)) = 'available'`,
+    [id],
+  );
+  if (!rows.length) return res.status(404).json({ error: 'CV not found' });
+
+  const r = rows[0];
+  const pdf = await generateCandidateCv(
+    { ...r, name: r.full_name, job_category: r.profession, current_location: r.location },
+    directFileUrl(r.profile_picture, PHOTO_DIR),
+  );
+  res.set({
+    'Content-Type': 'application/pdf',
+    'Content-Disposition': 'attachment; filename="candidate-cv.pdf"',
+    'Cache-Control': 'no-store',
+  });
+  res.send(pdf);
 }));
 
 module.exports = router;
