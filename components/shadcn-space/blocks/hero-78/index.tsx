@@ -44,6 +44,22 @@ const moments: Moment[] = [
     objectPosition: "50% 0%",
     alt: "TrueTouch team of caregivers and domestic staff",
   },
+  {
+    id: "childcare-support",
+    label: "Childcare Support",
+    time: "05",
+    image: "/images/hero-care-team.webp",
+    objectPosition: "50% 0%",
+    alt: "Caregiver teaching a young child",
+  },
+  {
+    id: "family-care",
+    label: "Family Care",
+    time: "06",
+    image: "/images/hero-worker-support.webp",
+    objectPosition: "50% 0%",
+    alt: "Caregiver playing with a young child",
+  },
 ];
 
 const Hero78Page = ({
