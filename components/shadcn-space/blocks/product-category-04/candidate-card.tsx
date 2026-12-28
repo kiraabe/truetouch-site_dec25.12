@@ -36,6 +36,11 @@ export function CandidateCard({
           hideIfBroken
           className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
         />
+        {candidate.status && (
+          <span className="absolute start-4 top-4 z-10 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium capitalize text-emerald-800 shadow-sm dark:bg-emerald-950 dark:text-emerald-300">
+            {t(candidate.status.charAt(0).toUpperCase() + candidate.status.slice(1))}
+          </span>
+        )}
         {candidate.nationality_code && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -43,7 +48,7 @@ export function CandidateCard({
             alt={candidate.nationality ?? ""}
             title={candidate.nationality ?? undefined}
             loading="lazy"
-            className="absolute start-4 top-4 h-5 w-auto rounded-[3px] shadow ring-1 ring-black/10"
+            className="absolute end-4 top-4 h-5 w-auto rounded-[3px] shadow ring-1 ring-black/10"
           />
         )}
       </span>
