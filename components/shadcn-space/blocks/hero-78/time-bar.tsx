@@ -32,7 +32,7 @@ const TimeBar = ({
     <div
       role="group"
       aria-label={t("Recruitment stages")}
-      className="relative flex w-full items-start justify-between px-4 md:px-6"
+      className="relative flex w-full items-start justify-between px-2 md:px-4"
     >
       <div
         aria-hidden="true"
@@ -56,26 +56,26 @@ const TimeBar = ({
             aria-label={t("${moment.label}, ${moment.time}", { "moment.label": t(moment.label), "moment.time": moment.time })}
             onClick={() => onSelect(index)}
             className={cn(
-              "relative z-10 h-auto min-w-0 cursor-pointer flex-col items-center gap-2 rounded-none border-0 px-1 py-1 text-white/70 hover:bg-transparent hover:text-white dark:hover:bg-transparent",
+              "relative z-10 h-auto min-w-0 cursor-pointer flex-col items-center gap-1 rounded-none border-0 px-1 py-1 text-white/70 hover:bg-transparent hover:text-white dark:hover:bg-transparent",
               isActive && "text-white",
             )}
           >
-            <span className="relative flex size-4 items-center justify-center">
+            <span className="relative flex size-3.5 items-center justify-center">
               <span
                 aria-hidden="true"
                 className={cn(
                   "relative rounded-full transition-all",
                   isActive
-                    ? "size-4 bg-[#A9C731]"
+                    ? "size-3.5 bg-[#A9C731]"
                     : isPassed
-                      ? "size-2.5 bg-[#A9C731]"
-                      : "size-2.5 bg-white/60",
+                      ? "size-2 bg-[#A9C731]"
+                      : "size-2 bg-white/60",
                 )}
               >
                 {isActive && (
                   <svg
                     viewBox="0 0 32 32"
-                    className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 -rotate-90"
+                    className="absolute top-1/2 left-1/2 size-7 -translate-x-1/2 -translate-y-1/2 -rotate-90"
                   >
                     <circle
                       cx="16"
@@ -106,10 +106,10 @@ const TimeBar = ({
               </span>
             </span>
             <span className="flex flex-col items-center gap-0.5">
-              <span className="text-base font-semibold tabular-nums">
+              <span className="text-sm font-semibold tabular-nums">
                 {moment.time}
               </span>
-              <span className="truncate text-sm max-md:hidden">
+              <span className="truncate text-xs max-md:hidden">
                 {t(moment.label)}
               </span>
             </span>

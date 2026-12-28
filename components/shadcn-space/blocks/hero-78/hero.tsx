@@ -70,7 +70,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
       <section
         ref={sectionRef}
         aria-label={t("International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon")}
-        className="relative isolate flex h-svh min-h-160 flex-col overflow-hidden bg-neutral-950 text-white"
+        className="relative isolate flex h-svh min-h-[36rem] flex-col overflow-hidden bg-neutral-950 text-white"
       >
         {navbar}
         {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
@@ -101,11 +101,11 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
           <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-black/35" />
         </div>
 
-        <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-end px-4 py-4 md:justify-center md:px-8 lg:px-16">
-          <div className="flex flex-col items-start gap-3 md:gap-5">
+        <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col justify-end px-4 py-4 md:justify-center md:px-8 lg:px-16">
+          <div className="flex flex-col items-start gap-3 md:gap-4">
             <SkyBadge place={t("Your Partner in Global Recruitment")} />
 
-            <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
+            <h1 className="text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">
               {headline.map((line, index) => (
                 <span
                   key={line.text}
@@ -130,7 +130,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
               ))}
             </h1>
 
-            <p className="max-w-2xl text-sm text-white/90 md:text-base">
+            <p className="max-w-xl text-sm text-white/90">
               {t("Vetted, skilled workers from Asia and Africa for homes and businesses.")}
             </p>
           </div>
@@ -141,7 +141,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
           initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
-          className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 pb-4 md:px-8 lg:px-16"
+          className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 pb-4 md:px-8 lg:px-16"
         >
           <TimeBar
             moments={moments}

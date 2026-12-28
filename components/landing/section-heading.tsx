@@ -6,6 +6,7 @@ interface SectionHeadingProps {
   eyebrow?: string
   title: string
   description?: string
+  descriptionSize?: "default" | "compact"
   align?: "left" | "center"
 }
 
@@ -13,6 +14,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  descriptionSize = "default",
   align = "center",
 }: SectionHeadingProps) {
   const { t } = useLocalization()
@@ -37,7 +39,7 @@ export function SectionHeading({
       </h2>
 
       {description && (
-        <p className="mt-5 text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+        <p className={`mt-5 text-pretty text-muted-foreground ${descriptionSize === "compact" ? "text-sm leading-6" : "text-base leading-7 sm:text-lg"}`}>
           {t(description)}
         </p>
       )}

@@ -14,7 +14,7 @@ const DESTINATIONS = ["Qatar", "Oman", "Saudi Arabia", "Kuwait", "Jordan", "UAE"
 const CATEGORY_FALLBACK = ["Cleaners", "Electricians", "Housekeepers", "Kitchen helpers", "Laundry services", "Nannies and caregivers", "Waiters/waitresses", "Warehouse staff"];
 
 const segmentTriggerClass =
-  "flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-full border-0 bg-transparent px-5 text-start font-normal shadow-none transition-colors hover:bg-muted/70 dark:bg-transparent dark:hover:bg-muted/70";
+  "flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-full border-0 bg-transparent px-4 text-start font-normal shadow-none transition-colors hover:bg-muted/70 dark:bg-transparent dark:hover:bg-muted/70";
 
 type BookingBarProps = { isHighlighted: boolean };
 
@@ -38,11 +38,11 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, translate
     <div className="min-w-0 md:flex-1">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger render={<Button variant="ghost" className={segmentTriggerClass} />}>
-          <span className="flex min-w-0 items-center gap-3">
-            <Icon className="size-6 shrink-0 text-foreground/80" aria-hidden="true" />
+          <span className="flex min-w-0 items-center gap-2">
+            <Icon className="size-5 shrink-0 text-foreground/80" aria-hidden="true" />
             <span className="flex min-w-0 flex-col">
-              <span className="text-sm font-semibold leading-tight text-foreground">{t(label)}</span>
-              <span className="truncate text-sm leading-tight text-muted-foreground">{value ? optionLabel(value) : t(placeholder)}</span>
+              <span className="text-xs font-semibold leading-tight text-foreground">{t(label)}</span>
+              <span className="truncate text-xs leading-tight text-muted-foreground">{value ? optionLabel(value) : t(placeholder)}</span>
             </span>
           </span>
           <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -144,9 +144,9 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
       />
       <Button
         type="submit"
-        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-5 text-base font-medium text-neutral-950 hover:bg-[#A9C731]/80 lg:h-16 lg:gap-2.5 lg:px-9 lg:text-lg"
+        className="h-12 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-4 text-sm font-medium text-neutral-950 hover:bg-[#A9C731]/80"
       >
-        <Search className="size-5" aria-hidden="true" />
+        <Search className="size-4" aria-hidden="true" />
         {t("Search Candidates")}
       </Button>
     </form>
@@ -157,7 +157,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
       <div className="hidden flex-col md:flex">
         <div
           className={cn(
-            "flex items-center rounded-full bg-background p-2 text-foreground shadow-2xl ring-0 ring-[#A9C731] transition-shadow duration-500",
+            "flex items-center rounded-full bg-background p-1 text-foreground shadow-2xl ring-0 ring-[#A9C731] transition-shadow duration-500",
             isHighlighted && "ring-4",
           )}
         >
@@ -165,7 +165,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-3xl bg-background p-3 text-foreground shadow-2xl md:hidden">
+      <div className="flex flex-col gap-2 rounded-2xl bg-background p-2 text-foreground shadow-2xl md:hidden">
         {form}
       </div>
     </div>
