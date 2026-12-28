@@ -217,16 +217,9 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
 };
 
 const fetchCvBlob = async (url: string) => {
-  const sources = [url, apiUrl(`/api/proxy-file?url=${encodeURIComponent(url)}`)];
-  for (const source of sources) {
-    try {
-      const response = await fetch(source);
-      if (response.ok) return await response.blob();
-    } catch {
-      // Try the next source.
-    }
-  }
-  throw new Error("CV unavailable");
+  const response = await fetch(apiUrl(url));
+  if (!response.ok) throw new Error("CV unavailable");
+  return await response.blob();
 };
 
 const CvButton = ({

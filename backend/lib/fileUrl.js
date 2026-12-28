@@ -49,4 +49,4 @@ function resolveFileUrl(value, defaultFolder) {
   return proxyIfFileServer(directFileUrl(value, defaultFolder));
 }
 
-module.exports = { resolveFileUrl };
+module.exports = { resolveFileUrl, directFileUrl };
