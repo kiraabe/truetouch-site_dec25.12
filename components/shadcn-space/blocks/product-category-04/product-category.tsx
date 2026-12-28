@@ -5,35 +5,15 @@ import { useLocalization, type Locale } from "@/lib/localization";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
 import type { CandidateSummary, Paginated } from "@/lib/api";
-import { cn } from "@/lib/utils";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
-import { SectionHeading } from "@/components/landing/section-heading";
 import { ProductCard } from "@/components/shadcn-space/blocks/product-listing-01/product-card";
-import DropdownMenu08, {
-  matchesCandidateSearch,
-  type CandidateSearchState,
-} from "@/components/shadcn-space/dropdown-menu/dropdown-menu-08";
-import DropdownMenu09, {
-  EMPTY_CANDIDATE_FILTERS,
-  matchesCandidateFilters,
-  type CandidateFilters,
-} from "@/components/shadcn-space/dropdown-menu/dropdown-menu-09";
-
-type SortOption = "name-asc" | "name-desc" | "profession-asc";
-
-const sortOptions: { value: SortOption; label: string }[] = [
-  { value: "name-asc", label: "Name (A–Z)" },
-  { value: "name-desc", label: "Name (Z–A)" },
-  { value: "profession-asc", label: "Profession (A–Z)" },
-];
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
-const HOME_PREVIEW_COUNT = 6;
+const HOME_PREVIEW_COUNT = 4;
 const loadCandidates = (locale: Locale) => {
   const params = new URLSearchParams(window.location.search);
   return getCandidates({
@@ -46,33 +26,11 @@ const loadCandidates = (locale: Locale) => {
 
 const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> | null } = {}) => {
   const { locale, t } = useLocalization();
-  const [search, setSearch] = useState<CandidateSearchState>({
-    query: "",
-    scope: "all",
-  });
-  const [filters, setFilters] = useState<CandidateFilters>(
-    EMPTY_CANDIDATE_FILTERS,
-  );
-  const [sort, setSort] = useState<SortOption>("name-asc");
   const [selected, setSelected] = useState<CandidateSummary | null>(null);
   const { data, loading, error } = useApi(() => loadCandidates(locale), [locale], initial);
 
   const all: CandidateSummary[] = data?.data ?? [];
-  const visible = all
-    .filter(
-      (c) =>
-        matchesCandidateFilters(c, filters) &&
-        matchesCandidateSearch(c, search),
-    )
-    .sort((a, b) => {
-      if (sort === "name-desc") return b.full_name.localeCompare(a.full_name);
-      if (sort === "profession-asc")
-        return (
-          (a.profession ?? "").localeCompare(b.profession ?? "") ||
-          a.full_name.localeCompare(b.full_name)
-        );
-      return a.full_name.localeCompare(b.full_name);
-    });
+  const visible = [...all].sort((a, b) => a.full_name.localeCompare(b.full_name));
 
   return (
     <section
@@ -80,56 +38,26 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
       className="scroll-mt-16 border-t py-12 md:py-20 lg:py-24 bg-background overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
-        <div className="flex flex-col items-center gap-6">
-          <div className="flex flex-col items-center gap-5 text-center w-full">
-            <SectionHeading
-              eyebrow={t("AVAILABLE CANDIDATES")}
-              title={t("Meet Our Candidates")}
-              description={t("Browse by profession, then tell us who you need.")}
-            />
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium text-muted-foreground">{t("AVAILABLE CANDIDATES")}</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight">{t("Meet Our Candidates")}</h2>
+              <p className="mt-1 text-base text-muted-foreground">
+                {t("Browse by profession, then tell us who you need.")}
+              </p>
+            </div>
+            <Link href="/candidates/" className="group inline-flex items-center gap-2 text-sm font-medium">
+              {t("See all")}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
+            </Link>
           </div>
 
-          {/* Responsive Grid */}
           <div className="w-full">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1, ease }}
-              className="mb-6 flex w-full flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
-            >
-              <DropdownMenu08
-                candidates={all}
-                search={search}
-                onSearchChange={setSearch}
-                onSelect={setSelected}
-                className="px-0 sm:w-96 lg:w-[32rem]"
-              />
-              <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end lg:w-auto">
-                <DropdownMenu09
-                  candidates={all}
-                  value={filters}
-                  onChange={setFilters}
-                  matchCount={visible.length}
-                  className="px-0 sm:w-44"
-                />
-                <select
-                  value={sort}
-                  onChange={(e) => setSort(e.target.value as SortOption)}
-                  aria-label={t("Sort candidates")}
-                  className="h-10 w-full rounded-full border border-input bg-background px-4 text-sm text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto lg:min-w-44"
-                >
-                  {sortOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {t(option.label)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </motion.div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {loading &&
                 Array.from({ length: HOME_PREVIEW_COUNT }, (_, i) => (
-                  <Skeleton key={i} className="aspect-[3/5] w-full rounded-2xl" />
+                  <Skeleton key={i} className="aspect-square w-full rounded-2xl" />
                 ))}
               {visible.slice(0, HOME_PREVIEW_COUNT).map((candidate, index) => (
                 <motion.div
@@ -153,30 +81,10 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
             )}
             {!loading && !error && visible.length === 0 && (
               <p className="py-12 text-center text-sm text-muted-foreground" role="status">
-                {all.length === 0
-                  ? t("No candidates are currently available.")
-                  : t("No candidates match your search.")}
+                {t("No candidates are currently available.")}
               </p>
             )}
           </div>
-
-          {/* Centered Footer Action */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6, ease }}
-          >
-            <Link
-              href="/candidates/"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "h-9 px-6 rounded-lg font-medium border-border group hover:bg-accent dark:bg-background dark:border-border",
-              )}
-            >
-              {t("See more")}
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </motion.div>
         </div>
       </div>
       <CandidateProfileDialog
