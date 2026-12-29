@@ -168,6 +168,7 @@ const amharic: Record<string, string> = {
   "All": "ሁሉም",
   "Name": "ስም",
   "Profession": "ሙያ",
+  "Monthly salary": "ወርሃዊ ደመወዝ",
   "Clear search": "ፍለጋ አጽዳ",
   "Close search": "ፍለጋ ዝጋ",
   "Candidate": "እጩ",

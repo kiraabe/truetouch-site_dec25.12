@@ -75,6 +75,11 @@ export function CandidateCard({
           <CandidateIntroVideo candidate={candidate} />
         </div>
         {details && <span className="block text-sm text-muted-foreground">{details}</span>}
+        {candidate.monthly_salary != null && String(candidate.monthly_salary).trim() !== "" && (
+          <span className="block text-sm text-muted-foreground">
+            {t("Monthly salary")}: <bdi>{candidate.monthly_salary} {candidate.monthly_salary_currency}</bdi>
+          </span>
+        )}
         {skillTags.length > 0 && (
           <span className="flex w-full flex-wrap gap-1.5">
             {skillTags.map((tag, index) => (

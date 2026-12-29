@@ -95,6 +95,11 @@ test('testimonials resolve avatars', async () => {
 test('candidate SQL never selects private columns', async () => {
   const { body } = await get('/api/candidates');
   assert.equal(body.data[0].intro_video_url, 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4');
+  assert.equal(body.data[0].monthly_salary, '1244.00');
+  assert.equal(body.data[0].monthly_salary_currency, 'LYD');
+  const listSql = calls.filter((c) => /FROM candidates/.test(c.sql) && !/COUNT/.test(c.sql)).at(-1).sql;
+  assert.match(listSql, /monthly_salary\b/);
+  assert.match(listSql, /monthly_salary_currency\b/);
   await get('/api/candidates/22222222-2222-2222-2222-222222222222');
   const sql = calls.filter((c) => /FROM candidates/.test(c.sql)).map((c) => c.sql).join('\n');
   for (const secret of ['passport_number', 'phone_number', 'medical_status', 'password_hash', 'SELECT *']) {

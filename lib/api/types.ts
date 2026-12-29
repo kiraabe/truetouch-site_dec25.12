@@ -72,6 +72,8 @@ export interface CandidateSummary {
   nationality_code: string | null
   gender: string | null
   age: number | null
+  monthly_salary: string | number | null
+  monthly_salary_currency: string | null
   status: string
   skills: string[]
   skill_level: string

@@ -23,13 +23,14 @@ const LIST_COLUMNS = `
   candidate_id AS id, name AS full_name, job_category AS profession,
   current_location AS location, preferred_work_country, profile_picture,
   religion, nationality, gender, LOWER(TRIM(status)) AS status, skill_level,
+  monthly_salary, monthly_salary_currency,
   COALESCE(EXTRACT(YEAR FROM age(date_of_birth))::int, age) AS age, intro_video`;
 
 const DETAIL_COLUMNS = `${LIST_COLUMNS},
   marital_status, education_level, language_skills, city, country`;
 const CV_COLUMNS = `${DETAIL_COLUMNS}, date_of_birth, phone_number, passport_number,
-  passport_issue_date, passport_expiry_date, weight, height, monthly_salary,
-  monthly_salary_currency, contracted_person_name, contracted_person_title,
+  passport_issue_date, passport_expiry_date, weight, height,
+  contracted_person_name, contracted_person_title,
   contracted_person_address, contracted_person_phone, experience, experience_entries,
   experience_country, experience_years, number_of_children`;
 
@@ -52,6 +53,8 @@ function shapeListItem(r, ar) {
     nationality_code: countryCode(r.nationality),
     gender: ar(r.gender),
     age: r.age,
+    monthly_salary: r.monthly_salary,
+    monthly_salary_currency: r.monthly_salary_currency,
     status: r.status,
     skills,
     skill_level: skills.join(', '),
