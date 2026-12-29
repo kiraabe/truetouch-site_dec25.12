@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 
@@ -77,8 +76,6 @@ export function RolesGallery() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const isOpen = selected !== null
-  const control =
-    "flex size-10 shrink-0 items-center justify-center rounded-full border border-border hover:bg-muted"
 
   const step = (delta: number) =>
     setSelected((i) => (i === null ? i : (i + delta + roles.length) % roles.length))
@@ -170,45 +167,22 @@ export function RolesGallery() {
       {selected !== null && (
         <dialog
           ref={dialogRef}
-          dir="ltr"
           aria-label={t(roles[selected].alt)}
           onClose={() => setSelected(null)}
           onKeyDown={(e) => {
             if (e.key === "ArrowLeft") step(-1)
             if (e.key === "ArrowRight") step(1)
           }}
-          onClick={(e) => {
-            // Only a click on the dimmed backdrop targets the dialog itself.
-            if (e.target === e.currentTarget) e.currentTarget.close()
-          }}
-          className="m-auto w-[min(92vw,720px)] rounded-3xl border border-border bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+          // The photo is the whole preview: clicking it or around it closes it.
+          onClick={(e) => e.currentTarget.close()}
+          className="m-auto w-fit max-w-none cursor-zoom-out overflow-visible bg-transparent p-0 outline-none backdrop:bg-neutral-200/50 backdrop:backdrop-blur-[3px] dark:backdrop:bg-black/60"
         >
-          <div className="p-3 sm:p-4">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <span className="pl-1 text-sm font-medium text-muted-foreground">
-                {selected + 1} / {roles.length}
-              </span>
-              <button type="button" aria-label={t("Close")} onClick={() => dialogRef.current?.close()} className={control}>
-                <X className="size-5" />
-              </button>
-            </div>
-            <div className="relative h-[min(68dvh,520px)] overflow-hidden rounded-2xl bg-muted">
-              {/* A blurred copy fills the sides of portrait photos. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={roles[selected].image} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={roles[selected].image} alt={t(roles[selected].alt)} className="relative h-full w-full object-contain" />
-            </div>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <button type="button" aria-label={t("Previous photo")} onClick={() => step(-1)} className={control}>
-                <ChevronLeft className="size-5" />
-              </button>
-              <p className="text-center text-sm">{t(roles[selected].alt)}</p>
-              <button type="button" aria-label={t("Next photo")} onClick={() => step(1)} className={control}>
-                <ChevronRight className="size-5" />
-              </button>
-            </div>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={roles[selected].image}
+            alt={t(roles[selected].alt)}
+            className="h-auto max-h-[70dvh] w-auto max-w-[min(90vw,48rem)] rounded-2xl shadow-2xl"
+          />
         </dialog>
       )}
     </section>
