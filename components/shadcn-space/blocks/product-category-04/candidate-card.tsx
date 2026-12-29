@@ -37,7 +37,7 @@ export function CandidateCard({
     >
       <span
         className={`relative block shrink-0 overflow-hidden rounded-2xl bg-muted ${
-          view === "list" ? "aspect-[4/3] w-20 sm:w-32" : "aspect-[4/3] w-full max-w-[320px]"
+          view === "list" ? "aspect-[4/3] w-40 sm:w-64 lg:w-80" : "aspect-[4/3] w-full max-w-[320px]"
         }`}
       >
         <DbImage
