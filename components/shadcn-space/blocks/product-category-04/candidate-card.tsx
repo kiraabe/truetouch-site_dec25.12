@@ -58,7 +58,7 @@ export function CandidateCard({
             alt={candidate.nationality ?? ""}
             title={candidate.nationality ?? undefined}
             loading="lazy"
-            className="absolute end-4 bottom-4 h-5 w-auto rounded-[3px] shadow ring-1 ring-black/10"
+            className="absolute end-4 top-4 h-5 w-auto rounded-[3px] shadow ring-1 ring-black/10"
           />
         )}
       </span>
