@@ -35,7 +35,7 @@ export function CandidateCard({
         onClick={() => onSelect(candidate)}
         aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.full_name })}
         className={`relative block shrink-0 overflow-hidden rounded-2xl bg-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-          view === "list" ? "aspect-[4/3] w-40 sm:w-64 lg:w-80" : "aspect-[4/3] w-full max-w-[320px]"
+          view === "list" ? "aspect-[4/3] w-40 sm:w-64 lg:w-80" : "aspect-[4/3] w-full"
         }`}
       >
         <DbImage

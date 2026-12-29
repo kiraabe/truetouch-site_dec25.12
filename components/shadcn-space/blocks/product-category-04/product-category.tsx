@@ -57,7 +57,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {loading &&
                 Array.from({ length: HOME_PREVIEW_COUNT }, (_, i) => (
-                  <Skeleton key={i} className="aspect-[4/3] w-full max-w-[264px] rounded-2xl" />
+                  <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
                 ))}
               {visible.slice(0, HOME_PREVIEW_COUNT).map((candidate, index) => (
                 <motion.div
