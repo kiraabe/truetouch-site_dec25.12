@@ -29,6 +29,13 @@ const mockDb = {
       id: '22222222-2222-2222-2222-222222222222', full_name: 'Jane', profession: 'Chef', location: 'Dubai',
       preferred_work_country: 'UAE', profile_picture: 'p.jpg', religion: null, nationality: 'X', gender: 'F', status: 'available',
       skill_level: '{Skilled,"Semi-skilled"}', age: 30, language_skills: '["English"]', resume_url: 'cv.pdf',
+      profile_picture: null, date_of_birth: new Date('1975-01-01'), phone_number: '+251919732332',
+      passport_number: 'ES0009963', passport_issue_date: new Date('2004-07-12'),
+      passport_expiry_date: new Date('2009-07-11'), weight: '123.0', height: '134.0',
+      monthly_salary: '1244.00', monthly_salary_currency: 'LYD', number_of_children: 2,
+      experience_entries: [{ country: 'Brazil', years: 3 }], experience_country: 'Brazil', experience_years: 3,
+      contracted_person_name: 'Kirubel Abebe', contracted_person_title: 'bro',
+      contracted_person_address: 'Avenida Paulista, 1000', contracted_person_phone: '0919747309',
     }] };
     return { rows: [] };
   },
@@ -115,6 +122,22 @@ test('candidate detail shapes skills, languages and cv', async () => {
   assert.deepEqual(body.languages, ['English']);
   assert.equal(body.cv_url, '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
   assert.equal('passport_number' in body, false);
+});
+
+test('candidate CV includes the detailed fields without password or medical data', async () => {
+  const response = await fetch(base + '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /application\/pdf/);
+  assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
+  const sql = calls.filter((call) => /FROM candidates/.test(call.sql)).at(-1).sql;
+  for (const field of [
+    'date_of_birth', 'phone_number', 'passport_number', 'passport_issue_date', 'passport_expiry_date',
+    'weight', 'height', 'monthly_salary', 'monthly_salary_currency', 'number_of_children',
+    'experience_entries', 'contracted_person_name', 'contracted_person_title',
+    'contracted_person_address', 'contracted_person_phone',
+  ]) assert.ok(sql.includes(field), `CV query must select ${field}`);
+  assert.ok(!sql.includes('password_hash'));
+  assert.ok(!sql.includes('medical_status'));
 });
 
 test('candidate detail rejects non-UUID ids', async () => {

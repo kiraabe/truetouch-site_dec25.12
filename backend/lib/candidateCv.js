@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.generateCandidateCv = generateCandidateCv;
-// Same layout as the admin CV. This copy never receives phone, passport or medical data.
+// The public CV includes selected personal details but never medical or account data.
 const pdfkit_1 = __importDefault(require("pdfkit"));
 const jimp_1 = require("jimp");
 const cvLogo_1 = __importDefault(require("./cvLogo"));
@@ -41,6 +41,22 @@ function joinWords(items) {
     if (items.length < 2)
         return items.join('');
     return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+function formatDate(value) {
+    if (!value)
+        return '';
+    const date = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(date.getTime()))
+        return clean(value);
+    return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
+}
+function formatSalary(value, currency) {
+    if (value === null || value === undefined || value === '')
+        return '';
+    const amount = Number(value);
+    if (!Number.isFinite(amount))
+        return clean(value);
+    return `${amount.toFixed(2)} ${clean(currency)}`.trim();
 }
 function buildSummary(candidate, skills, languages) {
     const name = clean(candidate.name);
@@ -198,10 +214,17 @@ async function generateCandidateCv(candidate, photoUrl) {
     };
     const sidebar = createColumn(PADDING - 4, SIDEBAR_WIDTH - (PADDING - 4) * 2);
     const city = [clean(candidate.city), clean(candidate.country)].filter(Boolean).join(', ');
-    if (city) {
+    const phone = clean(candidate.phone_number);
+    if (city || phone) {
         sidebar.heading('Contact');
-        sidebar.write('Address', { size: 8, color: COLORS.muted, gap: 1 });
-        sidebar.write(city, { gap: 7 });
+        if (phone) {
+            sidebar.write('Phone', { size: 8, color: COLORS.muted, gap: 1 });
+            sidebar.write(phone, { gap: 7 });
+        }
+        if (city) {
+            sidebar.write('Address', { size: 8, color: COLORS.muted, gap: 1 });
+            sidebar.write(city, { gap: 7 });
+        }
         sidebar.space();
     }
     if (languages.length) {
@@ -220,12 +243,20 @@ async function generateCandidateCv(candidate, photoUrl) {
         main.write(summary);
         main.space();
     }
+    const dateOfBirth = formatDate(candidate.date_of_birth);
     const personal = [
-        ['Age', candidate.age ? `${candidate.age} years` : ''],
+        dateOfBirth ? ['Date of birth', dateOfBirth] : ['Age', candidate.age ? `${candidate.age} years` : ''],
         ['Gender', clean(candidate.gender)],
         ['Nationality', clean(candidate.nationality)],
         ['Marital status', clean(candidate.marital_status)],
+        ['Number of children', clean(candidate.number_of_children)],
         ['Religion', clean(candidate.religion)],
+        ['Passport number', clean(candidate.passport_number)],
+        ['Passport issue', formatDate(candidate.passport_issue_date)],
+        ['Passport expiry', formatDate(candidate.passport_expiry_date)],
+        ['Weight (kg)', clean(candidate.weight)],
+        ['Height (cm)', clean(candidate.height)],
+        ['Monthly salary', formatSalary(candidate.monthly_salary, candidate.monthly_salary_currency)],
     ].filter(([, value]) => value);
     if (personal.length) {
         main.heading('Personal details');
@@ -244,6 +275,39 @@ async function generateCandidateCv(candidate, photoUrl) {
         main.write(value);
         main.space();
     });
+    const experiences = Array.isArray(candidate.experience_entries)
+        ? candidate.experience_entries.map((entry) => {
+            const country = clean(entry?.country);
+            const years = clean(entry?.years);
+            return [country, years ? `${years} year(s)` : ''].filter(Boolean).join(', ');
+        }).filter(Boolean)
+        : [];
+    if (!experiences.length) {
+        const country = clean(candidate.experience_country);
+        const years = clean(candidate.experience_years);
+        const fallback = [country, years ? `${years} year(s)` : ''].filter(Boolean).join(', ');
+        if (fallback)
+            experiences.push(fallback);
+    }
+    const experience = clean(candidate.experience);
+    if (experience || experiences.length) {
+        main.heading('Experience');
+        if (experience)
+            main.write(experience);
+        experiences.forEach((entry) => main.write(entry));
+        main.space();
+    }
+    const contractedContact = [
+        ['Full name', clean(candidate.contracted_person_name)],
+        ['Title', clean(candidate.contracted_person_title)],
+        ['Address', clean(candidate.contracted_person_address)],
+        ['Phone no', clean(candidate.contracted_person_phone)],
+    ].filter(([, value]) => value);
+    if (contractedContact.length) {
+        main.heading('Person contracted at the time of the accident');
+        main.grid(contractedContact);
+        main.space();
+    }
     doc.end();
     return finished;
 }

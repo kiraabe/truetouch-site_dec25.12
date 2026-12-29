@@ -16,8 +16,8 @@ const PHOTO_DIR = 'candidates/profile_pictures';
 // Only candidates the admin marks "available" and that have a photo are public.
 const PUBLIC_LIST = `profile_picture IS NOT NULL AND TRIM(profile_picture) <> '' AND LOWER(TRIM(status)) = 'available'`;
 
-// Explicit allow-list. passport_number, phone_number, medical_status and
-// password_hash are deliberately NEVER selected.
+// Public profile queries use an explicit allow-list. The CV has a separate allow-list;
+// account and medical data are never selected.
 const LIST_COLUMNS = `
   candidate_id AS id, name AS full_name, job_category AS profession,
   current_location AS location, preferred_work_country, profile_picture,
@@ -26,6 +26,11 @@ const LIST_COLUMNS = `
 
 const DETAIL_COLUMNS = `${LIST_COLUMNS},
   marital_status, education_level, language_skills, city, country`;
+const CV_COLUMNS = `${DETAIL_COLUMNS}, date_of_birth, phone_number, passport_number,
+  passport_issue_date, passport_expiry_date, weight, height, monthly_salary,
+  monthly_salary_currency, contracted_person_name, contracted_person_title,
+  contracted_person_address, contracted_person_phone, experience, experience_entries,
+  experience_country, experience_years, number_of_children`;
 
 const listTexts = (r) => [
   r.profession, r.location, r.preferred_work_country, r.religion, r.nationality, r.gender,
@@ -158,7 +163,7 @@ router.get('/candidates/:id/cv', cvLimiter, asyncHandler(async (req, res) => {
   if (!config.exposeCandidateCv || !UUID_RE.test(id)) return res.status(404).json({ error: 'CV not found' });
 
   const { rows } = await db.query(
-    `SELECT ${DETAIL_COLUMNS} FROM candidates
+    `SELECT ${CV_COLUMNS} FROM candidates
      WHERE candidate_id = $1 AND LOWER(TRIM(status)) = 'available'`,
     [id],
   );
