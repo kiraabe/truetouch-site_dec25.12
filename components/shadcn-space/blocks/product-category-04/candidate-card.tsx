@@ -29,7 +29,7 @@ export function CandidateCard({
       aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.full_name })}
       className="group flex w-full cursor-pointer flex-col gap-3.5 rounded-2xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span className="relative block aspect-square w-full overflow-hidden rounded-2xl bg-muted">
+      <span className="relative block aspect-[4/3] w-full max-w-[264px] overflow-hidden rounded-2xl bg-muted">
         <DbImage
           src={candidate.profile_picture_url}
           alt={candidate.full_name}

@@ -146,7 +146,7 @@ export default function CandidatesPage() {
         <div aria-busy={loading} className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {loading &&
             Array.from({ length: PAGE_SIZE }, (_, index) => (
-              <Skeleton key={index} className="aspect-[3/5] w-full rounded-2xl" />
+              <Skeleton key={index} className="aspect-[4/3] w-full max-w-[264px] rounded-2xl" />
             ))}
           {!loading &&
             pageItems.map((candidate) => (
