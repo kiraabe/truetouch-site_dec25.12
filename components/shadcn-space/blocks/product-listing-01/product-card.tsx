@@ -1,11 +1,12 @@
 "use client";
 
 import "flag-icons/css/flag-icons.min.css";
-import { Info, Plus } from "lucide-react";
+import { Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { DbImage } from "@/components/ui/db-image";
+import { CandidateIntroVideo } from "@/components/shadcn-space/blocks/product-category-04/candidate-intro-video";
 import type { CandidateSummary } from "@/lib/api";
 import { useLocalization } from "@/lib/localization";
 import { cn } from "@/lib/utils";
@@ -72,15 +73,7 @@ export function ProductCard({ candidate, onSelect, className }: ProductCardProps
             >
               <Info className="size-4" />
             </Button>
-            <Button
-              type="button"
-              size="icon"
-              className="size-8 rounded-full cursor-pointer"
-              aria-label={t("View ${candidate.name} profile", { "candidate.name": full_name })}
-              onClick={() => onSelect(candidate)}
-            >
-              <Plus className="size-4" />
-            </Button>
+            <CandidateIntroVideo candidate={candidate} />
           </div>
         </div>
         {skills.length > 0 && (

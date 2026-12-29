@@ -7,7 +7,7 @@ const db = require('../lib/db');
 const EXPECTED = {
   candidates: ['candidate_id', 'name', 'profile_picture', 'resume_url', 'gender', 'age', 'date_of_birth', 'nationality', 'religion',
     'marital_status', 'job_category', 'skill_level', 'education_level', 'language_skills', 'city', 'country',
-    'current_location', 'preferred_work_country', 'status', 'created_at'],
+    'current_location', 'preferred_work_country', 'intro_video', 'status', 'created_at'],
   blogs: ['id', 'slug', 'title_en', 'title_am', 'excerpt_en', 'body_en', 'featured_image', 'author_name', 'author_avatar',
     'author_role_en', 'author_bio_en', 'publish_date', 'reading_time', 'tags', 'pull_quote_en', 'pull_quote_author',
     'status', 'previous_post_slug', 'next_post_slug', 'view_count', 'created_at'],

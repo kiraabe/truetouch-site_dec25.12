@@ -29,7 +29,8 @@ const mockDb = {
       id: '22222222-2222-2222-2222-222222222222', full_name: 'Jane', profession: 'Chef', location: 'Dubai',
       preferred_work_country: 'UAE', profile_picture: 'p.jpg', religion: null, nationality: 'X', gender: 'F', status: 'available',
       skill_level: '{Skilled,"Semi-skilled"}', age: 30, language_skills: '["English"]', resume_url: 'cv.pdf',
-      profile_picture: null, date_of_birth: new Date('1975-01-01'), phone_number: '+251919732332',
+      profile_picture: null, intro_video: 'intro-clip.mp4', has_intro_video: true,
+      date_of_birth: new Date('1975-01-01'), phone_number: '+251919732332',
       passport_number: 'ES0009963', passport_issue_date: new Date('2004-07-12'),
       passport_expiry_date: new Date('2009-07-11'), weight: '123.0', height: '134.0',
       monthly_salary: '1244.00', monthly_salary_currency: 'LYD', number_of_children: 2,
@@ -92,7 +93,8 @@ test('testimonials resolve avatars', async () => {
 });
 
 test('candidate SQL never selects private columns', async () => {
-  await get('/api/candidates');
+  const { body } = await get('/api/candidates');
+  assert.equal(body.data[0].has_intro_video, true);
   await get('/api/candidates/22222222-2222-2222-2222-222222222222');
   const sql = calls.filter((c) => /FROM candidates/.test(c.sql)).map((c) => c.sql).join('\n');
   for (const secret of ['passport_number', 'phone_number', 'medical_status', 'password_hash', 'SELECT *']) {
@@ -120,6 +122,8 @@ test('candidate detail shapes skills, languages and cv', async () => {
   assert.equal(status, 200);
   assert.deepEqual(body.skills, ['Skilled', 'Semi-skilled']);
   assert.deepEqual(body.languages, ['English']);
+  assert.equal(body.has_intro_video, true);
+  assert.equal(body.intro_video_url, 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4');
   assert.equal(body.cv_url, '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
   assert.equal('passport_number' in body, false);
 });

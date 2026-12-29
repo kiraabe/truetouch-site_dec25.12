@@ -76,6 +76,7 @@ export interface CandidateSummary {
   skills: string[]
   skill_level: string
   profile_picture_url: string
+  has_intro_video: boolean
 }
 
 export interface CandidateProfile extends CandidateSummary {
@@ -85,4 +86,5 @@ export interface CandidateProfile extends CandidateSummary {
   city: string | null
   country: string | null
   cv_url: string | null
+  intro_video_url: string | null
 }

@@ -56,7 +56,7 @@ Collections return `{ data: [...], total, limit, offset }` (testimonials: `{ dat
 
 Blog list item: `{ id, slug, title, title_am, excerpt, image_url, author: { name, role, avatar_url }, published_at, reading_time, tags }`
 Testimonial: `{ id, client_name, company_name, designation, rating, text, avatar_url }`
-Candidate: `{ id, full_name, profession, location, preferred_work_country, religion, nationality, gender, age, status, skills[], skill_level, profile_picture_url }` (detail adds `marital_status, education_level, languages[], city, country, cv_url`)
+Candidate: `{ id, full_name, profession, location, preferred_work_country, religion, nationality, gender, age, status, skills[], skill_level, profile_picture_url, has_intro_video }` (detail adds `marital_status, education_level, languages[], city, country, cv_url, intro_video_url`)
 
 ## How file URLs are built (`lib/fileUrl.js`)
 
