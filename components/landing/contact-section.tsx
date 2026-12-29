@@ -15,8 +15,8 @@ const email = siteConfig.contact.email || "email@example.com"
 const phones = siteConfig.contact.phones.length ? siteConfig.contact.phones : ["+966 00 000 0000"]
 const address = siteConfig.contact.address || "Your office address, Riyadh"
 const videoCallUrl = ""
-const directionsUrl = siteConfig.contact.address
-  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`
+const directionsUrl = siteConfig.contact.coordinates || siteConfig.contact.address
+  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.coordinates || siteConfig.contact.address)}`
   : "#"
 
 const loop = (delay: number): Transition => ({ duration: 0.9, ease: "easeInOut", delay, repeat: Infinity, repeatDelay: 2 })

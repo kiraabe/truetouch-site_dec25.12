@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site-config"
 
 export function ContactPageContent() {
   const { t } = useLocalization()
-  const { email, phones, address } = siteConfig.contact
+  const { email, phones, address, coordinates } = siteConfig.contact
   const details = [
     { icon: Mail, label: "Email", value: email, href: email ? `mailto:${email}` : "" },
     ...phones.map((phone) => ({ icon: Phone, label: "Phone", value: phone, href: `tel:${phone.replace(/\s+/g, "")}` })),
@@ -20,7 +20,7 @@ export function ContactPageContent() {
       href: "",
     },
   ].filter((detail) => detail.value)
-  const mapQuery = encodeURIComponent(address || "Addis Ababa, Ethiopia")
+  const mapQuery = encodeURIComponent(coordinates || address || "Addis Ababa, Ethiopia")
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (

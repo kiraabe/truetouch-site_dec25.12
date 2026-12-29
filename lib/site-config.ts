@@ -9,7 +9,8 @@ export const siteConfig = {
     email: "info@truetouchaddis.com",
     phones: ["094 842 9999", "+251 11 127 6627"],
     whatsapp: "+251 94 842 9999",
-    address: "9°00'32.0\"N 38°46'10.2\"E",
+    address: "Addis Ababa, Ethiopia",
+    coordinates: "9°00'32.0\"N 38°46'10.2\"E",
     hours: "",
   },
 
