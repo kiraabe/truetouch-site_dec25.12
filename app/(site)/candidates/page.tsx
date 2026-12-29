@@ -176,7 +176,7 @@ export default function CandidatesPage() {
         <div
           aria-busy={loading}
           className={`mt-6 ${
-            view === "grid" ? "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-3"
+            view === "grid" ? "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" : "flex flex-col gap-3"
           }`}
         >
           {loading &&
@@ -185,7 +185,7 @@ export default function CandidatesPage() {
                 key={index}
                 className={
                   view === "grid"
-                    ? "aspect-[4/3] w-full max-w-[320px] rounded-2xl"
+                    ? "aspect-[4/3] w-full max-w-[264px] rounded-2xl"
                     : "h-24 w-full rounded-2xl"
                 }
               />
