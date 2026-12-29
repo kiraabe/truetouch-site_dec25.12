@@ -66,7 +66,7 @@ export function CandidateCard({
         <span className="flex w-full items-start justify-between gap-3">
           <span className="min-w-0">
             <span className="block truncate text-lg font-semibold text-foreground">{candidate.full_name}</span>
-            <span className="block truncate text-base font-medium text-foreground">{candidate.profession}</span>
+            <span className="block truncate text-sm font-medium text-foreground">{candidate.profession}</span>
           </span>
           <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#A9C731] text-neutral-900">
             <Plus className="size-4" />
