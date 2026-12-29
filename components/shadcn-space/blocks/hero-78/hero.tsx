@@ -144,7 +144,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
             </h1>
 
             <p className="max-w-xl text-sm text-white drop-shadow-md">
-              {t("TrueTouch which is a leading recruitment and immigration consultancy based in Ethiopia We connect skilled, semi-skilled and domestic worllers to verified employers across the Middle East and beyond.")}
+              {t("Leading recruitment and immigration consultancy based in Ethiopia We connect skilled, semi-skilled and domestic worllers to verified employers across the Middle East and beyond.")}
             </p>
           </div>
         </div>
