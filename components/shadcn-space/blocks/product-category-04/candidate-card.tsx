@@ -44,7 +44,7 @@ export function CandidateCard({
           src={candidate.profile_picture_url}
           alt={candidate.full_name}
           hideIfBroken
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+          className="h-full w-full object-contain"
         />
         {candidate.status && (
           <span className="absolute start-4 top-4 z-10 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium capitalize text-emerald-800 shadow-sm dark:bg-emerald-950 dark:text-emerald-300">
