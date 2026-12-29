@@ -15,6 +15,7 @@ import type { CandidateProfile, CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { DbImage } from "@/components/ui/db-image";
 import { siteConfig } from "@/lib/site-config";
+import { CandidateIntroVideo } from "./candidate-intro-video";
 
 interface CandidateProfileDialogProps {
   candidate: CandidateSummary | null;
@@ -79,6 +80,9 @@ const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateS
   const profile = data;
   const summary = profile ?? initialSummary;
   const images = [summary.profile_picture_url].filter(Boolean);
+  const salary = summary.monthly_salary == null
+    ? null
+    : `${summary.monthly_salary} ${summary.monthly_salary_currency ?? ""}`.trim() || null;
   const facts = [
     { label: "Nationality", value: summary.nationality },
     {
@@ -93,18 +97,22 @@ const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateS
     { label: "Religion", value: summary.religion },
     { label: "Marital status", value: profile?.marital_status },
     { label: "Preferred work country", value: summary.preferred_work_country },
+    { label: "Monthly salary", value: salary },
   ].filter(({ value }) => Boolean(value?.trim()));
 
   return (
     <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10">
       <div className="grid gap-10 md:grid-cols-2 md:gap-12">
-        <Gallery images={images} name={summary.full_name} />
+        <Gallery images={images} name={summary.full_name} nationality={summary.nationality} nationalityCode={summary.nationality_code} />
 
         <div className="flex flex-col gap-6">
           <div className="space-y-3 pe-10">
-            <Badge variant="secondary" className="w-fit">
-              {t("Available")}
-            </Badge>
+            <div className="flex items-center gap-3">
+              <Badge variant="secondary" className="w-fit">
+                {t(summary.status.charAt(0).toUpperCase() + summary.status.slice(1))}
+              </Badge>
+              <CandidateIntroVideo candidate={summary} />
+            </div>
             <h2 className="text-3xl font-medium tracking-tight text-foreground">
               {summary.full_name}
             </h2>
@@ -148,7 +156,17 @@ const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateS
   );
 };
 
-const Gallery = ({ images, name }: { images: string[]; name: string }) => {
+const Gallery = ({
+  images,
+  name,
+  nationality,
+  nationalityCode,
+}: {
+  images: string[];
+  name: string;
+  nationality: string | null;
+  nationalityCode: string | null;
+}) => {
   const { t } = useLocalization();
   const [index, setIndex] = useState(0);
   const current = images[index] ?? images[0];
@@ -166,6 +184,14 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
           hideIfBroken
           className="h-full w-full object-cover transition-opacity duration-300"
         />
+        {nationalityCode && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`https://flagcdn.com/${nationalityCode}.svg`}
+            alt={nationality ?? ""}
+            className="absolute end-4 top-4 h-5 w-auto rounded-[3px] shadow ring-1 ring-black/10"
+          />
+        )}
         {hasMany && (
           <>
             <Button
