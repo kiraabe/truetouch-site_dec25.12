@@ -99,7 +99,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "auto"}
                 style={{ objectPosition: item.objectPosition }}
-                className="absolute inset-y-0 end-0 h-full w-full object-cover [@media(min-aspect-ratio:8/5)]:w-[86%] [@media(min-aspect-ratio:8/5)]:[mask-image:linear-gradient(to_right,transparent,black_24%)] [@media(min-aspect-ratio:8/5)]:rtl:[mask-image:linear-gradient(to_left,transparent,black_24%)]"
+                className="absolute inset-y-0 end-0 h-full w-full object-cover [@media(min-aspect-ratio:8/5)]:w-[86%] [@media(min-aspect-ratio:8/5)]:[mask-image:linear-gradient(to_right,transparent,black_30%)] [@media(min-aspect-ratio:8/5)]:rtl:[mask-image:linear-gradient(to_left,transparent,black_30%)]"
               />
             </motion.div>
           ))}
@@ -114,8 +114,8 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
           <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/20" />
         </div>
 
-        <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col justify-end px-4 py-4 md:justify-center md:px-8 lg:px-16">
-          <div className="flex flex-col items-start gap-3 md:gap-4">
+        <div className="flex min-h-0 flex-1 flex-col justify-end px-4 py-4 sm:px-6 md:justify-center lg:px-8">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-3 px-3 sm:px-5 md:gap-4 lg:px-6">
             <SkyBadge place={t("Your Partner in Global Recruitment")} />
 
             <h1 className="text-3xl leading-tight font-semibold drop-shadow-lg sm:text-4xl lg:text-5xl">
@@ -154,7 +154,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
           initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
-          className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 pb-4 md:px-8 lg:px-16"
+          className="mx-auto flex w-full max-w-[calc(80rem+4rem)] flex-col gap-2 px-7 pb-4 sm:px-11 lg:px-14"
         >
           <TimeBar
             moments={moments}
