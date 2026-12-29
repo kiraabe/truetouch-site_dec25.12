@@ -76,7 +76,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
         {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
 
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          {/* On wide screens the whole photo is shown at the end side, over a blurred
+          {/* On wide screens the photo takes 86% of the width to limit cropping, over a blurred
               copy of itself. Narrower screens crop it to fill the hero. */}
           {moments.map((item, index) => (
             <motion.div
@@ -91,7 +91,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
                 alt=""
                 aria-hidden
                 loading={index === 0 ? "eager" : "lazy"}
-                className="absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl brightness-50 [@media(min-aspect-ratio:8/5)]:block"
+                className="absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl brightness-90 [@media(min-aspect-ratio:8/5)]:block"
               />
               <img
                 src={item.image}
@@ -99,7 +99,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "auto"}
                 style={{ objectPosition: item.objectPosition }}
-                className="absolute inset-y-0 end-0 h-full w-full object-cover [@media(min-aspect-ratio:8/5)]:w-auto [@media(min-aspect-ratio:8/5)]:max-w-full [@media(min-aspect-ratio:8/5)]:aspect-[3/2] [@media(min-aspect-ratio:8/5)]:[mask-image:linear-gradient(to_right,transparent,black_22%)] [@media(min-aspect-ratio:8/5)]:rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]"
+                className="absolute inset-y-0 end-0 h-full w-full object-cover [@media(min-aspect-ratio:8/5)]:w-[86%] [@media(min-aspect-ratio:8/5)]:[mask-image:linear-gradient(to_right,transparent,black_24%)] [@media(min-aspect-ratio:8/5)]:rtl:[mask-image:linear-gradient(to_left,transparent,black_24%)]"
               />
             </motion.div>
           ))}
@@ -110,15 +110,15 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
             reduceMotion={reduceMotion}
           />
 
-          <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/30 to-transparent" />
-          <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-black/35" />
+          <div className="absolute inset-0 bg-linear-to-r from-black/45 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/20" />
         </div>
 
         <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col justify-end px-4 py-4 md:justify-center md:px-8 lg:px-16">
           <div className="flex flex-col items-start gap-3 md:gap-4">
             <SkyBadge place={t("Your Partner in Global Recruitment")} />
 
-            <h1 className="text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">
+            <h1 className="text-3xl leading-tight font-semibold drop-shadow-lg sm:text-4xl lg:text-5xl">
               {headline.map((line, index) => (
                 <span
                   key={line.text}
@@ -143,7 +143,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
               ))}
             </h1>
 
-            <p className="max-w-xl text-sm text-white/90">
+            <p className="max-w-xl text-sm text-white drop-shadow-md">
               {t("Vetted, skilled workers from Asia and Africa for homes and businesses.")}
             </p>
           </div>
