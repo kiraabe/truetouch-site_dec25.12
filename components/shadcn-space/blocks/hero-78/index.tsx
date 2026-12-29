@@ -16,9 +16,9 @@ const moments: Moment[] = [
     id: "recruitment",
     label: "Recruitment & Sourcing",
     time: "01",
-    image: "/images/hero-group.webp",
+    image: "/images/hero-caregiver-blood-pressure.webp",
     objectPosition: "50% 30%",
-    alt: "Six TrueTouch staff in uniform",
+    alt: "Caregiver checking an older woman’s blood pressure",
   },
   {
     id: "documentation",
