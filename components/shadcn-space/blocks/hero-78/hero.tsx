@@ -76,19 +76,32 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
         {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
 
         <div className="absolute inset-0 -z-10 overflow-hidden">
+          {/* On wide screens the whole photo is shown at the end side, over a blurred
+              copy of itself. Narrower screens crop it to fill the hero. */}
           {moments.map((item, index) => (
-            <motion.img
+            <motion.div
               key={item.id}
-              src={item.image}
-              alt={index === active ? t(item.alt) : ""}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
               initial={false}
               animate={{ opacity: index === active ? 1 : 0 }}
               transition={{ duration: 1.6, ease: "easeInOut" }}
-              style={{ objectPosition: item.objectPosition }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+              className="absolute inset-0"
+            >
+              <img
+                src={item.image}
+                alt=""
+                aria-hidden
+                loading={index === 0 ? "eager" : "lazy"}
+                className="absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl brightness-50 [@media(min-aspect-ratio:8/5)]:block"
+              />
+              <img
+                src={item.image}
+                alt={index === active ? t(item.alt) : ""}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                style={{ objectPosition: item.objectPosition }}
+                className="absolute inset-y-0 end-0 h-full w-full object-cover [@media(min-aspect-ratio:8/5)]:w-auto [@media(min-aspect-ratio:8/5)]:max-w-full [@media(min-aspect-ratio:8/5)]:aspect-[3/2] [@media(min-aspect-ratio:8/5)]:[mask-image:linear-gradient(to_right,transparent,black_22%)] [@media(min-aspect-ratio:8/5)]:rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]"
+              />
+            </motion.div>
           ))}
 
           <DaySky
