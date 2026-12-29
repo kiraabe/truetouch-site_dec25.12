@@ -169,6 +169,8 @@ const amharic: Record<string, string> = {
   "Name": "ስም",
   "Profession": "ሙያ",
   "Monthly salary": "ወርሃዊ ደመወዝ",
+  "Experience": "የሥራ ልምድ",
+  "${years} year(s)": "${years} ዓመት",
   "Clear search": "ፍለጋ አጽዳ",
   "Close search": "ፍለጋ ዝጋ",
   "Candidate": "እጩ",

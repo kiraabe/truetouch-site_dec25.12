@@ -87,5 +87,7 @@ export interface CandidateProfile extends CandidateSummary {
   languages: string[]
   city: string | null
   country: string | null
+  experience: string | null
+  experience_entries: { country: string | null; years: string | number | null }[]
   cv_url: string | null
 }

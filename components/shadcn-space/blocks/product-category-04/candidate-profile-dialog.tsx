@@ -317,6 +317,8 @@ const ProfileTabs = ({
   const { t } = useLocalization();
   const skills = summary.skills;
   const languages = profile?.languages ?? [];
+  const experienceEntries = profile?.experience_entries ?? [];
+  const hasExperience = Boolean(profile?.experience || experienceEntries.length);
   const place = [profile?.city, profile?.country].filter(Boolean).join(", ") || summary.location;
   const overview = [
     summary.profession,
@@ -326,7 +328,7 @@ const ProfileTabs = ({
   const hasQualifications =
     skills.length > 0 || languages.length > 0 || Boolean(profile?.education_level);
 
-  if (!overview.length && !hasQualifications) return null;
+  if (!overview.length && !hasQualifications && !hasExperience) return null;
 
   return (
     <Tabs.Root defaultValue="overview" className="flex flex-col gap-4">
@@ -343,6 +345,14 @@ const ProfileTabs = ({
             className="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground"
           >
             {t("Skills & Qualifications")}
+          </Tabs.Tab>
+        )}
+        {hasExperience && (
+          <Tabs.Tab
+            value="experience"
+            className="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground"
+          >
+            {t("Experience")}
           </Tabs.Tab>
         )}
       </Tabs.List>
@@ -375,6 +385,18 @@ const ProfileTabs = ({
               <p className="text-muted-foreground">{languages.join(", ")}</p>
             </div>
           )}
+        </Tabs.Panel>
+      )}
+      {hasExperience && (
+        <Tabs.Panel value="experience" className="flex flex-col gap-3 text-sm">
+          {profile?.experience && <p className="text-muted-foreground">{profile.experience}</p>}
+          {experienceEntries.map((entry, index) => (
+            <p key={`${entry.country ?? "experience"}-${index}`} className="text-muted-foreground">
+              {[entry.country, entry.years != null && String(entry.years).trim() !== ""
+                ? t("${years} year(s)", { years: entry.years })
+                : null].filter(Boolean).join(", ")}
+            </p>
+          ))}
         </Tabs.Panel>
       )}
     </Tabs.Root>

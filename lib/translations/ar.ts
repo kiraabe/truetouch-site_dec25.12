@@ -1,5 +1,7 @@
 export const arabic: Record<string, string> = {
   "Monthly salary": "الراتب الشهري",
+  "Experience": "الخبرة",
+  "${years} year(s)": "${years} سنوات",
   "Main": "الرئيسية",
   "Mobile": "الجوال",
   "Home": "الرئيسية",

@@ -34,7 +34,7 @@ const mockDb = {
       passport_number: 'ES0009963', passport_issue_date: new Date('2004-07-12'),
       passport_expiry_date: new Date('2009-07-11'), weight: '123.0', height: '134.0',
       monthly_salary: '1244.00', monthly_salary_currency: 'LYD', number_of_children: 2,
-      experience_entries: [{ country: 'Brazil', years: 3 }], experience_country: 'Brazil', experience_years: 3,
+      experience: 'With experience', experience_entries: [{ country: 'Brazil', years: 3 }], experience_country: 'Brazil', experience_years: 3,
       contracted_person_name: 'Kirubel Abebe', contracted_person_title: 'bro',
       contracted_person_address: 'Avenida Paulista, 1000', contracted_person_phone: '0919747309',
     }] };
@@ -128,8 +128,18 @@ test('candidate detail shapes skills, languages and cv', async () => {
   assert.deepEqual(body.skills, ['Skilled', 'Semi-skilled']);
   assert.deepEqual(body.languages, ['English']);
   assert.equal(body.intro_video_url, 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4');
+  assert.equal(body.experience, 'With experience');
+  assert.deepEqual(body.experience_entries, [{ country: 'Brazil', years: 3 }]);
   assert.equal(body.cv_url, '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
-  assert.equal('passport_number' in body, false);
+  for (const privateField of ['phone_number', 'date_of_birth', 'passport_number', 'passport_issue_date', 'passport_expiry_date', 'weight', 'height', 'number_of_children', 'contracted_person_name', 'contracted_person_phone']) {
+    assert.equal(privateField in body, false);
+  }
+  const detailSql = calls.filter((call) => /FROM candidates/.test(call.sql)).at(-1).sql;
+  assert.match(detailSql, /experience_entries/);
+  for (const privateColumn of ['phone_number', 'passport_number', 'weight', 'number_of_children', 'contracted_person_name']) {
+    assert.ok(!detailSql.includes(privateColumn), `Public profile query must not select ${privateColumn}`);
+  }
+  assert.ok(!detailSql.includes('date_of_birth,'), 'Public profile query must not select the date of birth');
 });
 
 test('candidate CV includes the detailed fields without password or medical data', async () => {

@@ -27,12 +27,12 @@ const LIST_COLUMNS = `
   COALESCE(EXTRACT(YEAR FROM age(date_of_birth))::int, age) AS age, intro_video`;
 
 const DETAIL_COLUMNS = `${LIST_COLUMNS},
-  marital_status, education_level, language_skills, city, country`;
+  marital_status, education_level, language_skills, city, country,
+  experience, experience_entries, experience_country, experience_years`;
 const CV_COLUMNS = `${DETAIL_COLUMNS}, date_of_birth, phone_number, passport_number,
   passport_issue_date, passport_expiry_date, weight, height,
   contracted_person_name, contracted_person_title,
-  contracted_person_address, contracted_person_phone, experience, experience_entries,
-  experience_country, experience_years, number_of_children`;
+  contracted_person_address, contracted_person_phone, number_of_children`;
 
 const listTexts = (r) => [
   r.profession, r.location, r.preferred_work_country, r.religion, r.nationality, r.gender,
@@ -147,9 +147,23 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
 
   const r = rows[0];
   const languages = parseList(r.language_skills);
+  const rawExperienceEntries = Array.isArray(r.experience_entries) ? r.experience_entries : [];
   const ar = await arabicFor(req.query, [
-    ...listTexts(r), r.marital_status, r.education_level, r.city, r.country, ...languages,
+    ...listTexts(r), r.marital_status, r.education_level, r.city, r.country, r.experience,
+    r.experience_country, ...rawExperienceEntries.map((entry) => entry?.country), ...languages,
   ]);
+  const experienceEntries = rawExperienceEntries
+    .map((entry) => ({
+      country: entry?.country ? ar(entry.country) : null,
+      years: entry?.years ?? null,
+    }))
+    .filter((entry) => entry.country || (entry.years != null && String(entry.years).trim() !== ""));
+  if (!experienceEntries.length && (r.experience_country || r.experience_years != null)) {
+    experienceEntries.push({
+      country: r.experience_country ? ar(r.experience_country) : null,
+      years: r.experience_years ?? null,
+    });
+  }
   res.json({
     ...shapeListItem(r, ar),
     marital_status: agreeAr(r.marital_status, r.gender, ar),
@@ -157,6 +171,8 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
     languages: languages.map((language) => ar(language)),
     city: ar(r.city),
     country: ar(r.country),
+    experience: r.experience ? ar(r.experience) : null,
+    experience_entries: experienceEntries,
     cv_url: config.exposeCandidateCv ? `/api/candidates/${r.id}/cv` : null,
   });
 }));
