@@ -23,11 +23,10 @@ const LIST_COLUMNS = `
   candidate_id AS id, name AS full_name, job_category AS profession,
   current_location AS location, preferred_work_country, profile_picture,
   religion, nationality, gender, LOWER(TRIM(status)) AS status, skill_level,
-  COALESCE(EXTRACT(YEAR FROM age(date_of_birth))::int, age) AS age,
-  intro_video IS NOT NULL AND TRIM(intro_video) <> '' AS has_intro_video`;
+  COALESCE(EXTRACT(YEAR FROM age(date_of_birth))::int, age) AS age, intro_video`;
 
 const DETAIL_COLUMNS = `${LIST_COLUMNS},
-  marital_status, education_level, language_skills, city, country, intro_video`;
+  marital_status, education_level, language_skills, city, country`;
 const CV_COLUMNS = `${DETAIL_COLUMNS}, date_of_birth, phone_number, passport_number,
   passport_issue_date, passport_expiry_date, weight, height, monthly_salary,
   monthly_salary_currency, contracted_person_name, contracted_person_title,
@@ -41,6 +40,7 @@ const listTexts = (r) => [
 
 function shapeListItem(r, ar) {
   const skills = parseList(r.skill_level).map((skill) => ar(skill));
+  const introVideoUrl = directFileUrl(r.intro_video, VIDEO_DIR);
   return {
     id: r.id,
     full_name: r.full_name,
@@ -56,7 +56,7 @@ function shapeListItem(r, ar) {
     skills,
     skill_level: skills.join(', '),
     profile_picture_url: resolveFileUrl(r.profile_picture, PHOTO_DIR),
-    has_intro_video: r.has_intro_video,
+    intro_video_url: introVideoUrl,
   };
 }
 
@@ -155,7 +155,6 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
     city: ar(r.city),
     country: ar(r.country),
     cv_url: config.exposeCandidateCv ? `/api/candidates/${r.id}/cv` : null,
-    intro_video_url: directFileUrl(r.intro_video, VIDEO_DIR),
   });
 }));
 

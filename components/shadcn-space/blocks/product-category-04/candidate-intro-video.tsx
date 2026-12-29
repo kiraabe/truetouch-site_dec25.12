@@ -14,62 +14,40 @@ import {
   VideoPlayerTimeRange,
   VideoPlayerVolumeRange,
 } from "@/components/ui/video-player"
-import { getCandidate, type CandidateSummary } from "@/lib/api"
+import type { CandidateSummary } from "@/lib/api"
+import { apiUrl } from "@/lib/api/client"
 import { useLocalization } from "@/lib/localization"
 
 export function CandidateIntroVideo({ candidate }: { candidate: CandidateSummary }) {
-  const { locale, t } = useLocalization()
-  const [videoUrl, setVideoUrl] = useState<string | null>(null)
+  const { t } = useLocalization()
   const [showVideo, setShowVideo] = useState(false)
-  const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
+  const videoUrl = candidate.intro_video_url
 
-  const toggleVideo = async () => {
-    if (!candidate.has_intro_video || loading) return
-    if (videoUrl) {
-      setShowVideo((visible) => !visible)
-      return
-    }
-
-    setLoading(true)
+  const openVideo = () => {
+    if (!videoUrl) return
     setError(false)
-    try {
-      const profile = await getCandidate(candidate.id, locale)
-      if (profile.intro_video_url) {
-        setVideoUrl(profile.intro_video_url)
-        setShowVideo(true)
-      } else {
-        setError(true)
-      }
-    } catch {
-      setError(true)
-    } finally {
-      setLoading(false)
-    }
+    setShowVideo(true)
   }
 
   return (
     <div className="flex min-w-0 flex-col items-end gap-2">
       <button
         type="button"
-        onClick={toggleVideo}
-        disabled={!candidate.has_intro_video || loading}
+        onClick={showVideo ? () => setShowVideo(false) : openVideo}
+        disabled={!videoUrl}
         aria-label={
-          !candidate.has_intro_video
+          !videoUrl
             ? t("No intro video available for ${candidate.name}", { "candidate.name": candidate.full_name })
-            : loading
-              ? t("Loading intro video for ${candidate.name}", { "candidate.name": candidate.full_name })
-              : t(showVideo ? "Hide intro video for ${candidate.name}" : "Play intro video for ${candidate.name}", {
-                  "candidate.name": candidate.full_name,
-                })
+            : t(showVideo ? "Hide intro video for ${candidate.name}" : "Play intro video for ${candidate.name}", {
+                "candidate.name": candidate.full_name,
+              })
         }
-        title={candidate.has_intro_video ? t("Play intro video") : t("No intro video available")}
+        title={videoUrl ? t("Play intro video") : t("No intro video available")}
         className="grid size-8 shrink-0 place-items-center rounded-full bg-[#A9C731] text-neutral-900 transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Play className="size-4" />
       </button>
-      {loading && <span className="text-sm text-muted-foreground" role="status">{t("Loading intro video…")}</span>}
-      {error && <span className="text-sm text-destructive" role="status">{t("Intro video could not be loaded.")}</span>}
       <Dialog.Root open={showVideo} onOpenChange={setShowVideo}>
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -88,14 +66,19 @@ export function CandidateIntroVideo({ candidate }: { candidate: CandidateSummary
                 <X className="size-4" />
               </Dialog.Close>
             </header>
-            {videoUrl && (
+            {error ? (
+              <p className="py-12 text-center text-sm text-destructive" role="status">
+                {t("Intro video could not be loaded.")}
+              </p>
+            ) : videoUrl ? (
               <VideoPlayer className="w-full">
                 <VideoPlayerContent
                   poster={candidate.profile_picture_url}
                   preload="none"
-                  src={videoUrl}
+                  src={apiUrl(`/api/proxy-file?url=${encodeURIComponent(videoUrl)}`)}
                   autoPlay
                   muted
+                  onError={() => setError(true)}
                   className="max-h-[min(68dvh,720px)] w-full aspect-video object-contain"
                 />
                 <VideoPlayerControlBar>
@@ -106,7 +89,7 @@ export function CandidateIntroVideo({ candidate }: { candidate: CandidateSummary
                   <VideoPlayerVolumeRange />
                 </VideoPlayerControlBar>
               </VideoPlayer>
-            )}
+            ) : null}
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>

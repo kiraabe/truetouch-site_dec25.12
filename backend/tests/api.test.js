@@ -27,9 +27,9 @@ const mockDb = {
     if (/SELECT DISTINCT TRIM\(skill_level\)/.test(sql)) return { rows: [{ v: '{Skilled,"Semi-skilled"}' }, { v: 'Organization,Organizatio,Time Management\\\\' }] };
     if (/FROM candidates/.test(sql)) return { rows: [{
       id: '22222222-2222-2222-2222-222222222222', full_name: 'Jane', profession: 'Chef', location: 'Dubai',
-      preferred_work_country: 'UAE', profile_picture: 'p.jpg', religion: null, nationality: 'X', gender: 'F', status: 'available',
+      preferred_work_country: 'UAE', religion: null, nationality: 'X', gender: 'F', status: 'available',
       skill_level: '{Skilled,"Semi-skilled"}', age: 30, language_skills: '["English"]', resume_url: 'cv.pdf',
-      profile_picture: null, intro_video: 'intro-clip.mp4', has_intro_video: true,
+      profile_picture: null, intro_video: 'intro-clip.mp4',
       date_of_birth: new Date('1975-01-01'), phone_number: '+251919732332',
       passport_number: 'ES0009963', passport_issue_date: new Date('2004-07-12'),
       passport_expiry_date: new Date('2009-07-11'), weight: '123.0', height: '134.0',
@@ -94,7 +94,7 @@ test('testimonials resolve avatars', async () => {
 
 test('candidate SQL never selects private columns', async () => {
   const { body } = await get('/api/candidates');
-  assert.equal(body.data[0].has_intro_video, true);
+  assert.equal(body.data[0].intro_video_url, 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4');
   await get('/api/candidates/22222222-2222-2222-2222-222222222222');
   const sql = calls.filter((c) => /FROM candidates/.test(c.sql)).map((c) => c.sql).join('\n');
   for (const secret of ['passport_number', 'phone_number', 'medical_status', 'password_hash', 'SELECT *']) {
@@ -122,7 +122,6 @@ test('candidate detail shapes skills, languages and cv', async () => {
   assert.equal(status, 200);
   assert.deepEqual(body.skills, ['Skilled', 'Semi-skilled']);
   assert.deepEqual(body.languages, ['English']);
-  assert.equal(body.has_intro_video, true);
   assert.equal(body.intro_video_url, 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4');
   assert.equal(body.cv_url, '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
   assert.equal('passport_number' in body, false);
@@ -161,6 +160,40 @@ test('removed endpoints stay removed; proxy refuses foreign hosts', async () => 
   assert.equal((await get('/api/contact-us')).status, 404);
   assert.equal((await get('/api/jobs/debug')).status, 404);
   assert.equal((await get('/api/proxy-image?url=' + encodeURIComponent('http://169.254.169.254/'))).status, 403);
+});
+
+test('video proxy forwards byte ranges and streams MP4', async () => {
+  const originalFetch = global.fetch;
+  let upstreamRange;
+  global.fetch = async (input, options) => {
+    if (new URL(input).origin !== 'https://files.example.com') return originalFetch(input, options);
+    upstreamRange = options.headers.Range;
+    return new Response(Buffer.from('video'), {
+      status: 206,
+      headers: {
+        'Content-Type': 'video/mp4',
+        'Content-Length': '5',
+        'Content-Range': 'bytes 0-4/10',
+        'Accept-Ranges': 'bytes',
+      },
+    });
+  };
+
+  try {
+    const target = 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4';
+    const response = await originalFetch(`${base}/api/proxy-file?url=${encodeURIComponent(target)}`, {
+      headers: { Range: 'bytes=0-4' },
+    });
+    assert.equal(response.status, 206);
+    assert.equal(response.headers.get('content-type'), 'video/mp4');
+    assert.equal(response.headers.get('content-range'), 'bytes 0-4/10');
+    assert.equal(response.headers.get('accept-ranges'), 'bytes');
+    assert.equal(response.headers.get('cross-origin-resource-policy'), 'cross-origin');
+    assert.equal(await response.text(), 'video');
+    assert.equal(upstreamRange, 'bytes=0-4');
+  } finally {
+    global.fetch = originalFetch;
+  }
 });
 
 test('health', async () => {

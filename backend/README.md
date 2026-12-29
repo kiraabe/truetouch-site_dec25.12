@@ -52,11 +52,11 @@ Collections return `{ data: [...], total, limit, offset }` (testimonials: `{ dat
 | `GET /api/candidates?limit=&offset=&q=&profession=&location=&country=&religion=` | Optional module, see below |
 | `GET /api/candidates/filter-options` | Optional module |
 | `GET /api/candidates/:uuid` | Optional module |
-| `GET /api/proxy-file?url=` (alias `/api/proxy-image`) | Streams a file from the file server only, images and PDFs only |
+| `GET /api/proxy-file?url=` (alias `/api/proxy-image`) | Streams allow-listed images, PDFs, and MP4 video from the configured file server, including byte ranges |
 
 Blog list item: `{ id, slug, title, title_am, excerpt, image_url, author: { name, role, avatar_url }, published_at, reading_time, tags }`
 Testimonial: `{ id, client_name, company_name, designation, rating, text, avatar_url }`
-Candidate: `{ id, full_name, profession, location, preferred_work_country, religion, nationality, gender, age, status, skills[], skill_level, profile_picture_url, has_intro_video }` (detail adds `marital_status, education_level, languages[], city, country, cv_url, intro_video_url`)
+Candidate: `{ id, full_name, profession, location, preferred_work_country, religion, nationality, gender, age, status, skills[], skill_level, profile_picture_url, intro_video_url }` (detail adds `marital_status, education_level, languages[], city, country, cv_url`)
 
 ## How file URLs are built (`lib/fileUrl.js`)
 
