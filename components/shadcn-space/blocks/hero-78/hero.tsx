@@ -76,7 +76,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
         {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
 
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          {/* On wide screens the photo takes 86% of the width to limit cropping, over a blurred
+          {/* On wide screens the whole photo is shown at the end side, over a blurred
               copy of itself. Narrower screens crop it to fill the hero. */}
           {moments.map((item, index) => (
             <motion.div
@@ -99,7 +99,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "auto"}
                 style={{ objectPosition: item.objectPosition }}
-                className="absolute inset-y-0 end-0 h-full w-full object-cover [@media(min-aspect-ratio:8/5)]:w-[86%] [@media(min-aspect-ratio:8/5)]:[mask-image:linear-gradient(to_right,transparent,black_30%)] [@media(min-aspect-ratio:8/5)]:rtl:[mask-image:linear-gradient(to_left,transparent,black_30%)]"
+                className="absolute inset-y-0 end-0 h-full w-full object-cover [@media(min-aspect-ratio:8/5)]:w-auto [@media(min-aspect-ratio:8/5)]:max-w-full [@media(min-aspect-ratio:8/5)]:aspect-[3/2] [@media(min-aspect-ratio:8/5)]:[mask-image:linear-gradient(to_right,transparent,black_30%)] [@media(min-aspect-ratio:8/5)]:rtl:[mask-image:linear-gradient(to_left,transparent,black_30%)]"
               />
             </motion.div>
           ))}
