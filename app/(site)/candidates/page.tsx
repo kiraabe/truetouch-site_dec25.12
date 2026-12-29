@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { LayoutGrid, List } from "lucide-react"
 
 import { PaginationNav } from "@/components/landing/pagination-nav"
 import { Section } from "@/components/landing/section"
@@ -37,6 +38,7 @@ export default function CandidatesPage() {
   const [search, setSearch] = React.useState<CandidateSearchState>({ query: "", scope: "all" })
   const [filters, setFilters] = React.useState<CandidateFilters>(EMPTY_CANDIDATE_FILTERS)
   const [sort, setSort] = React.useState<SortOption>("name-asc")
+  const [view, setView] = React.useState<"grid" | "list">("grid")
   const [page, setPage] = React.useState(1)
   const [selected, setSelected] = React.useState<CandidateSummary | null>(null)
   const [retry, setRetry] = React.useState(0)
@@ -134,6 +136,34 @@ export default function CandidatesPage() {
                 </option>
               ))}
             </select>
+            <div
+              role="group"
+              aria-label={t("Candidate layout")}
+              className="flex h-10 shrink-0 self-end items-center gap-1 rounded-full border border-input bg-background p-1 sm:self-auto"
+            >
+              <Button
+                type="button"
+                variant={view === "grid" ? "secondary" : "ghost"}
+                size="icon"
+                aria-label={t("Grid view")}
+                aria-pressed={view === "grid"}
+                onClick={() => setView("grid")}
+                className="rounded-full"
+              >
+                <LayoutGrid aria-hidden="true" />
+              </Button>
+              <Button
+                type="button"
+                variant={view === "list" ? "secondary" : "ghost"}
+                size="icon"
+                aria-label={t("List view")}
+                aria-pressed={view === "list"}
+                onClick={() => setView("list")}
+                className="rounded-full"
+              >
+                <List aria-hidden="true" />
+              </Button>
+            </div>
           </div>
         </div>
 
@@ -143,14 +173,31 @@ export default function CandidatesPage() {
           </p>
         )}
 
-        <div aria-busy={loading} className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          aria-busy={loading}
+          className={`mt-6 ${
+            view === "grid" ? "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" : "flex flex-col gap-3"
+          }`}
+        >
           {loading &&
             Array.from({ length: PAGE_SIZE }, (_, index) => (
-              <Skeleton key={index} className="aspect-[4/3] w-full max-w-[264px] rounded-2xl" />
+              <Skeleton
+                key={index}
+                className={
+                  view === "grid"
+                    ? "aspect-[4/3] w-full max-w-[264px] rounded-2xl"
+                    : "h-24 w-full rounded-2xl"
+                }
+              />
             ))}
           {!loading &&
             pageItems.map((candidate) => (
-              <CandidateCard key={candidate.id} candidate={candidate} onSelect={setSelected} />
+              <CandidateCard
+                key={candidate.id}
+                candidate={candidate}
+                onSelect={setSelected}
+                view={view}
+              />
             ))}
         </div>
 
