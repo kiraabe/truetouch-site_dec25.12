@@ -79,7 +79,7 @@ export function About({
             ))}
           </Stagger>
 
-          <Link href={ctaHref} className={cn(buttonVariants({ size: "lg" }), "mt-8 h-11 gap-2 rounded-full px-6 !text-white")}>
+          <Link href={ctaHref} className={cn(buttonVariants({ size: "lg" }), "mt-8 h-11 gap-2 rounded-full px-6 !text-white dark:!bg-[#A9C731]")}>
             {t(ctaLabel)}
             <ArrowRight className="size-4" />
           </Link>
