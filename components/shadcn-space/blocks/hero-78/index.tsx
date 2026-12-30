@@ -24,9 +24,9 @@ const moments: Moment[] = [
     id: "documentation",
     label: "Documentation Support",
     time: "02",
-    image: "/images/hero-kitchen.webp",
+    image: "/images/hero-team-replacement.webp",
     objectPosition: "60% 30%",
-    alt: "Caregiver preparing a meal in a kitchen",
+    alt: "Recruitment team standing together",
   },
   {
     id: "visa",
