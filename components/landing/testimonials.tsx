@@ -60,7 +60,7 @@ export function Testimonials({
   }
 
   return (
-    <Section id="testimonials" className="border-t py-20 dark-pattern">
+    <Section id="testimonials" className="py-20 dark-pattern">
       <Reveal>
         <SectionHeading
           eyebrow={t("TESTIMONIALS")}

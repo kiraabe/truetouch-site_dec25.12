@@ -49,7 +49,7 @@ const groups = [
 
 export function Pricing() {
   return (
-    <Section id="pricing" className="border-t py-20">
+    <Section id="pricing" className="py-20">
       {/* Section Heading */}
       <Reveal>
         <SectionHeading

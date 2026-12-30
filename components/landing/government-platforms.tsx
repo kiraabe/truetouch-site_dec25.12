@@ -75,7 +75,7 @@ export function GovernmentPlatforms({
       : 2
 
   return (
-    <Section id="government-platforms" className="dark-pattern border-t py-20 sm:py-24">
+    <Section id="government-platforms" className="dark-pattern py-20 sm:py-24">
       <Reveal>
         <SectionHeading
           eyebrow={t(eyebrow ?? governmentContent.eyebrow)}

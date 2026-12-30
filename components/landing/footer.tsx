@@ -56,7 +56,7 @@ export function Footer() {
   const { t } = useLocalization()
 
   return (
-    <footer className="relative overflow-hidden border-t bg-background">
+    <footer className="relative overflow-hidden bg-background">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Main */}
         <div className="grid gap-12 py-14 lg:grid-cols-12 lg:py-16">

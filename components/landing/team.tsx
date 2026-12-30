@@ -31,7 +31,7 @@ const teamRoles = [
 
 export function Team() {
   return (
-    <Section id="team" className="border-t py-20 sm:py-24">
+    <Section id="team" className="py-20 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
         <Reveal className="flex flex-col gap-16 sm:gap-20">
           <SectionHeading

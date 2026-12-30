@@ -131,7 +131,7 @@ export function RolesGallery() {
   }, [])
 
   return (
-    <section className="border-t bg-background">
+    <section className="bg-background">
       <div className="dark-pattern pt-20 sm:pt-24">
         <div className="mx-auto max-w-3xl px-6">
           <Reveal>
