@@ -66,17 +66,15 @@ export function About({
           <p className="mb-4 text-sm font-medium text-[#A9C731]">{t(about.eyebrow)}</p>
           <h2 className="text-balance text-3xl font-semibold uppercase tracking-[-0.035em] sm:text-4xl lg:text-5xl">{t(title)}</h2>
           <p className="mt-4 text-pretty leading-7 text-muted-foreground">{t(about.intro)}</p>
+          <p className="mt-4 text-pretty leading-7 text-muted-foreground">{t(about.description)}</p>
 
           <Stagger className="mt-8 space-y-5">
             {about.strengths.map((strength) => (
-              <Item key={strength.title} className="flex gap-3">
+              <Item key={strength} className="flex gap-3">
                 <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Check className="size-3" />
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold">{t(strength.title)}</h3>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{t(strength.text)}</p>
-                </div>
+                <p className="text-sm font-semibold leading-6">{t(strength)}</p>
               </Item>
             ))}
           </Stagger>

@@ -24,14 +24,16 @@ export const heroContent = {
 
 export const homeAboutContent = {
   eyebrow: "ABOUT US",
-  title: "Trusted Manpower Recruitment Provider",
+  title: "CONNECTING TALENT. CREATING OPPORTUNITIES. BUILDING TRUST.",
   intro:
-    "TrueTouch is a recruitment company serving families and businesses. We help you define who you need, prepare the paperwork and follow your request through to arrival, in line with Saudi regulations.",
+    "True Touch is an international recruitment company connecting employers with qualified talent and individuals with overseas employment opportunities.",
+  description:
+    "We provide structured recruitment services, from candidate sourcing and screening to documentation and deployment coordination. Our approach is built on transparency, professionalism and fair recruitment practice.",
   image: { src: "/images/about-office.webp", alt: "TrueTouch recruitment office with a candidate portal on screen" },
   strengths: [
-    { title: "Candidates matched to your needs", text: "Profiles are shortlisted by profession, experience and nationality." },
-    { title: "A straightforward process", text: "You know which step your request is on and what is needed from you." },
-    { title: "Support after arrival", text: "We stay in touch and help resolve questions once work begins." },
+    "Connecting employers with qualified talent.",
+    "Providing structured recruitment services from sourcing to deployment.",
+    "Promoting transparency, professionalism, and fair recruitment practices.",
   ],
   experience: { value: "7+", label: "Years experience" },
   stats: [

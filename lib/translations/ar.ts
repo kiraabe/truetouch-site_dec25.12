@@ -83,6 +83,12 @@ export const arabic: Record<string, string> = {
   "Search Candidates": "ابحث عن مرشحين",
 
   "ABOUT US": "من نحن",
+  "CONNECTING TALENT. CREATING OPPORTUNITIES. BUILDING TRUST.": "نربط الكفاءات. نصنع الفرص. نبني الثقة.",
+  "True Touch is an international recruitment company connecting employers with qualified talent and individuals with overseas employment opportunities.": "ترو تاتش شركة توظيف دولية تربط أصحاب العمل بالكفاءات المؤهلة والأفراد بفرص العمل في الخارج.",
+  "We provide structured recruitment services, from candidate sourcing and screening to documentation and deployment coordination. Our approach is built on transparency, professionalism and fair recruitment practice.": "نقدم خدمات توظيف منظمة، من استقطاب المرشحين وتقييمهم إلى إعداد الوثائق وتنسيق السفر للعمل. ويقوم نهجنا على الشفافية والمهنية وممارسات التوظيف العادلة.",
+  "Connecting employers with qualified talent.": "ربط أصحاب العمل بالكفاءات المؤهلة.",
+  "Providing structured recruitment services from sourcing to deployment.": "تقديم خدمات توظيف منظمة من الاستقطاب إلى السفر للعمل.",
+  "Promoting transparency, professionalism, and fair recruitment practices.": "تعزيز الشفافية والمهنية وممارسات التوظيف العادلة.",
   "Trusted Manpower Recruitment Provider": "مزوّد موثوق لاستقدام الكفاءات",
   "TrueTouch is a recruitment company serving families and businesses. We help you define who you need, prepare the paperwork and follow your request through to arrival, in line with Saudi regulations.": "TrueTouch شركة توظيف تخدم العائلات والشركات. نساعدك في تحديد احتياجك، وتجهيز الأوراق، ومتابعة الطلب حتى الوصول وفق أنظمة السعودية.",
   "TrueTouch recruitment office with a candidate portal on screen": "مكتب TrueTouch مع بوابة المرشحين على الشاشة",
