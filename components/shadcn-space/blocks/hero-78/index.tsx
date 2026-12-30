@@ -48,9 +48,9 @@ const moments: Moment[] = [
     id: "aftercare",
     label: "Pre-Departure & Aftercare",
     time: "05",
-    image: "/images/hero-blood-pressure.webp",
+    image: "/images/hero-elderly-walking.webp",
     objectPosition: "28% 30%",
-    alt: "Caregiver checking an older woman’s blood pressure",
+    alt: "Caregiver supporting an older woman as she walks",
   },
 ];
 
