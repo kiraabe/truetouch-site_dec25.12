@@ -302,7 +302,7 @@ export const arabic: Record<string, string> = {
   "Testimonials": "آراء العملاء",
   "FAQs": "الأسئلة الشائعة",
   "Contact Details": "بيانات التواصل",
-  "Recruitment of domestic and professional workers for households and businesses in Saudi Arabia.": "استقدام العمالة المنزلية والمهنية للعائلات والشركات في المملكة العربية السعودية.",
+  "Your trusted partner in international recruitment, providing qualified domestic and professional workers to meet diverse employment needs.": "شريككم الموثوق في التوظيف الدولي، نوفر عمالة منزلية ومهنية مؤهلة لتلبية احتياجات التوظيف المتنوعة.",
   "Cookie preferences": "تفضيلات الكوكيز",
   "Back to top": "العودة للأعلى",
   "© ${year} TrueTouch. All rights reserved.": "© ${year} TrueTouch. جميع الحقوق محفوظة.",

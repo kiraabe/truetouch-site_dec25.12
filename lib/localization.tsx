@@ -309,7 +309,7 @@ const amharic: Record<string, string> = {
   "Testimonials": "ምስክርነቶች",
   "FAQs": "ተደጋጋሚ ጥያቄዎች",
   "Contact Details": "የመገኛ አድራሻ",
-  "Recruitment of domestic and professional workers for households and businesses in Saudi Arabia.": "በሳዑዲ አረቢያ ለቤተሰቦች እና ድርጅቶች የቤት እና የባለሙያ ሠራተኞች ምልመላ።",
+  "Your trusted partner in international recruitment, providing qualified domestic and professional workers to meet diverse employment needs.": "በተለያዩ የሥራ ፍላጎቶች ላይ የተበጁ ብቁ የቤትና የባለሙያ ሠራተኞችን የሚያቀርብ ታማኝ የዓለም አቀፍ ምልመላ አጋርዎ።",
   "Facebook": "Facebook",
   "Instagram": "Instagram",
   "LinkedIn": "LinkedIn",

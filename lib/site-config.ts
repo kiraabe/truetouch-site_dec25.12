@@ -3,7 +3,7 @@
 export const siteConfig = {
   name: "TrueTouch",
   tagline: "Recruitment services in Saudi Arabia",
-  description: "Recruitment of domestic and professional workers for households and businesses in Saudi Arabia.",
+  description: "Your trusted partner in international recruitment, providing qualified domestic and professional workers to meet diverse employment needs.",
 
   contact: {
     email: "info@truetouchaddis.com",
