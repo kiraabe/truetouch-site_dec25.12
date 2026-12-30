@@ -60,7 +60,7 @@ export function Testimonials({
   }
 
   return (
-    <Section id="testimonials" className="border-t py-20 dark:bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] dark:[background-size:20px_20px]">
+    <Section id="testimonials" className="border-t py-20 dark-hexagon-pattern">
       <Reveal>
         <SectionHeading
           eyebrow={t("TESTIMONIALS")}

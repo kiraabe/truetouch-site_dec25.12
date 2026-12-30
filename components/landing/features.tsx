@@ -23,7 +23,7 @@ export function Features() {
   const { t } = useLocalization()
 
   return (
-    <Section id="features" className="dark:bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] dark:[background-size:20px_20px]">
+    <Section id="features" className="dark-hexagon-pattern">
       {/* Section Heading */}
       <Reveal>
         <SectionHeading

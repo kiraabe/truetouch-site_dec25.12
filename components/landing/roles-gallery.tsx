@@ -131,7 +131,7 @@ export function RolesGallery() {
   }, [])
 
   return (
-    <section className="border-t bg-background pt-20 sm:pt-24 dark:bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] dark:[background-size:20px_20px]">
+    <section className="border-t bg-background pt-20 sm:pt-24 dark-hexagon-pattern">
       <div className="mx-auto max-w-3xl px-6">
         <Reveal>
           <SectionHeading

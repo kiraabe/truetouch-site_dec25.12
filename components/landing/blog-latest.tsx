@@ -36,7 +36,7 @@ export function BlogLatest({
   if (!loading && (error || posts.length === 0)) return null
 
   return (
-    <Section id="blog" className="border-t py-20 dark:bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] dark:[background-size:20px_20px]">
+    <Section id="blog" className="border-t py-20 dark-hexagon-pattern">
       <SectionHeading eyebrow={localizedEyebrow} title={localizedTitle} description={description} />
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy={loading}>
