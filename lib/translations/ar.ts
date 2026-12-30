@@ -31,6 +31,7 @@ export const arabic: Record<string, string> = {
 
   "International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon": "رحلة توظيف دولية تبدأ من إثيوبيا وتصل إلى قطر وعمان والسعودية والكويت والأردن والإمارات والبحرين ولبنان",
   "Your Partner in Global Recruitment": "شريكك في التوظيف العالمي",
+  "Leading recruitment and immigration consultancy based in Ethiopia. We connect skilled, semi-skilled and domestic workers to verified employers across the Middle East and beyond.": "شركة رائدة في استقدام العمالة واستشارات الهجرة بإثيوبيا. نربط العمالة الماهرة ونصف الماهرة والمنزلية بأصحاب عمل موثوقين في الشرق الأوسط وخارجه.",
   "Hire Skilled Workers": "وظّف عمالة ماهرة",
   "with True Touch": "مع True Touch",
   "Vetted, skilled workers from Asia and Africa for homes and businesses.": "عمالة ماهرة وموثوقة من آسيا وأفريقيا للمنازل والشركات.",
@@ -303,6 +304,7 @@ export const arabic: Record<string, string> = {
   "Testimonials": "آراء العملاء",
   "FAQs": "الأسئلة الشائعة",
   "Contact Details": "بيانات التواصل",
+  "Next to the Addis Ababa Housing Bureau, near the Greek Club, Addis Ababa, Ethiopia": "بجوار مكتب الإسكان، بالقرب من النادي اليوناني، أديس أبابا، إثيوبيا",
   "Your trusted partner in international recruitment, providing qualified domestic and professional workers to meet diverse employment needs.": "شريككم الموثوق في التوظيف الدولي، نوفر عمالة منزلية ومهنية مؤهلة لتلبية احتياجات التوظيف المتنوعة.",
   "Cookie preferences": "تفضيلات الكوكيز",
   "Back to top": "العودة للأعلى",
