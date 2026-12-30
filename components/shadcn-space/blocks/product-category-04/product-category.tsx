@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SectionHeading } from "@/components/landing/section-heading";
 import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
 import type { CandidateSummary, Paginated } from "@/lib/api";
@@ -39,18 +40,20 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
         <div className="flex flex-col gap-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">{t("AVAILABLE CANDIDATES")}</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight">{t("Meet Our Candidates")}</h2>
-              <p className="mt-1 text-base text-muted-foreground">
-                {t("Browse by profession, then tell us who you need.")}
-              </p>
+          <div className="flex flex-col gap-4">
+            <SectionHeading
+              align="center"
+              eyebrow="AVAILABLE CANDIDATES"
+              title="Meet Our Candidates"
+              description="Browse by profession, then tell us who you need."
+              descriptionSize="compact"
+            />
+            <div className="flex justify-end">
+              <Link href="/candidates/" className="group inline-flex items-center gap-2 text-sm font-medium">
+                {t("See all")}
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
+              </Link>
             </div>
-            <Link href="/candidates/" className="group inline-flex items-center gap-2 text-sm font-medium">
-              {t("See all")}
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
-            </Link>
           </div>
 
           <div className="w-full">

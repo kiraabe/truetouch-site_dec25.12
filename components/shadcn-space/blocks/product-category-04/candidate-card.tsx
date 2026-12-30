@@ -77,7 +77,7 @@ export function CandidateCard({
         {details && <span className="block text-sm text-muted-foreground">{details}</span>}
         {candidate.monthly_salary != null && String(candidate.monthly_salary).trim() !== "" && (
           <span className="block text-sm text-muted-foreground">
-            {t("Monthly salary")}: <bdi>{candidate.monthly_salary} {candidate.monthly_salary_currency}</bdi>
+            {t("Monthly salary")}: <bdi className="font-semibold text-foreground">{candidate.monthly_salary} {candidate.monthly_salary_currency}</bdi>
           </span>
         )}
         {skillTags.length > 0 && (
