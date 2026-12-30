@@ -143,7 +143,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
       />
       <Button
         type="submit"
-        className="h-12 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-4 text-sm font-medium text-neutral-950 hover:bg-[#A9C731]/80"
+        className="h-12 shrink-0 cursor-pointer gap-2 rounded-full bg-[var(--primary)] px-4 text-sm font-medium text-neutral-950 hover:bg-[var(--primary)]/80"
       >
         <Search className="size-4" aria-hidden="true" />
         {t("Search Candidates")}
@@ -156,7 +156,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
       <div className="hidden flex-col md:flex">
         <div
           className={cn(
-            "flex items-center rounded-full bg-background p-1 text-foreground shadow-2xl ring-0 ring-[#A9C731] transition-shadow duration-500",
+            "flex items-center rounded-full bg-background p-1 text-foreground shadow-2xl ring-0 ring-[var(--primary)] transition-shadow duration-500",
             isHighlighted && "ring-4",
           )}
         >

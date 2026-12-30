@@ -48,7 +48,7 @@ const TimeBar = ({
         className="pointer-events-none absolute top-[22px] end-9 start-9 h-px bg-white/30 md:end-11 md:start-11"
       >
         <div
-          className="h-full bg-[#A9C731] transition-all duration-500"
+          className="h-full bg-[var(--primary)] transition-all duration-500"
           style={{ width: `${progressPct}%` }}
         />
       </div>
@@ -78,9 +78,9 @@ const TimeBar = ({
               className={cn(
                 "relative flex size-9 items-center justify-center rounded-full border transition-colors",
                 isActive
-                  ? "border-[#A9C731] bg-[#A9C731] text-neutral-950"
+                  ? "border-[var(--primary)] bg-[var(--primary)] text-neutral-950"
                   : isPassed
-                    ? "border-[#A9C731] bg-neutral-900 text-[#A9C731]"
+                    ? "border-[var(--primary)] bg-neutral-900 text-[var(--primary)]"
                     : "border-white/40 bg-neutral-900 text-white/80",
               )}
             >
@@ -106,7 +106,7 @@ const TimeBar = ({
                     fill="none"
                     strokeWidth="1.5"
                     strokeLinecap="round"
-                    className="stroke-[#A9C731]"
+                    className="stroke-[var(--primary)]"
                     initial={{ pathLength: isRunning ? 0 : 1 }}
                     animate={{ pathLength: 1 }}
                     transition={{

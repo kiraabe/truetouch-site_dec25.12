@@ -44,7 +44,7 @@ export function CandidateIntroVideo({ candidate }: { candidate: CandidateSummary
               })
         }
         title={videoUrl ? t("Play intro video") : t("No intro video available")}
-        className="grid size-8 shrink-0 place-items-center rounded-full bg-[#A9C731] text-neutral-900 transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
+        className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--primary)] text-neutral-900 transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Play className="size-4" />
       </button>

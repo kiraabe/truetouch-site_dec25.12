@@ -22,8 +22,8 @@ const stars = [
 
 const places = [0.1, 0.3, 0.5, 0.7, 0.88];
 const orbs = [
-  { icon: PlaneIcon, color: "text-[#A9C731]" },
-  { icon: PlaneIcon, color: "text-[#A9C731]" },
+  { icon: PlaneIcon, color: "text-[var(--primary)]" },
+  { icon: PlaneIcon, color: "text-[var(--primary)]" },
   { icon: PlaneIcon, color: "text-orange-400" },
   { icon: PlaneIcon, color: "text-red-500" },
   { icon: PlaneIcon, color: "text-sky-400" },

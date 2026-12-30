@@ -8,7 +8,7 @@ const SkyBadge = ({ place }: SkyBadgeProps) => (
   <div className="flex items-center gap-3 rounded-full border border-white/25 bg-black/25 py-1 pe-4 ps-1 backdrop-blur-md">
     <span
       aria-hidden="true"
-      className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950"
+      className="flex size-8 items-center justify-center rounded-full bg-[var(--primary)] text-neutral-950"
     >
       <Globe2 className="size-4" />
     </span>

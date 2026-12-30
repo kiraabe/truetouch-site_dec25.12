@@ -134,7 +134,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
                     }}
                     className={cn(
                       "block",
-                      line.accent && "text-[#A9C731]",
+                      line.accent && "text-[var(--primary)]",
                     )}
                   >
                     {t(line.text)}{" "}

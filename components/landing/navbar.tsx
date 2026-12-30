@@ -175,9 +175,9 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
           <motion.div {...pressable}>
             <Link
               href="/contact/"
-              className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pe-5 ps-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731] hover:text-white"
+              className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pe-5 ps-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[var(--primary)] hover:text-white"
             >
-              <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950 transition-colors group-hover:bg-white">
+              <span className="flex size-8 items-center justify-center rounded-full bg-[var(--primary)] text-neutral-950 transition-colors group-hover:bg-white">
                 <ArrowUpRight className="size-4" />
               </span>
               {t("Contact us")}

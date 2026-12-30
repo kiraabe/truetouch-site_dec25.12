@@ -39,7 +39,7 @@ export function About({
               className="aspect-[3/2] w-full rounded-2xl border object-cover shadow-xs"
             />
             {showStats && (
-              <div className="absolute -bottom-7 start-4 flex items-center gap-3 rounded-2xl bg-[#A9C731] px-6 py-5 text-white shadow-lg sm:start-6 sm:gap-4 sm:px-8 sm:py-6">
+              <div className="absolute -bottom-7 start-4 flex items-center gap-3 rounded-2xl bg-[var(--primary)] px-6 py-5 text-white shadow-lg sm:start-6 sm:gap-4 sm:px-8 sm:py-6">
                 <p className="text-4xl font-bold leading-none sm:text-5xl">
                   <CountUp value={about.experience.value} />
                 </p>
@@ -52,7 +52,7 @@ export function About({
             <dl className="mt-10 grid grid-cols-2 gap-4">
               {about.stats.map((stat) => (
                 <div key={stat.label} className="rounded-2xl border bg-card px-4 py-8 text-center shadow-xs sm:px-6">
-                  <dd className="text-2xl font-bold tracking-tight text-primary dark:text-[#A9C731] sm:text-3xl">
+                  <dd className="text-2xl font-bold tracking-tight text-primary dark:text-[var(--primary)] sm:text-3xl">
                     <CountUp value={stat.value} />
                   </dd>
                   <dt className="mt-3 text-sm text-muted-foreground">{t(stat.label)}</dt>
@@ -63,7 +63,7 @@ export function About({
         </Reveal>
 
         <Reveal>
-          <p className="mb-4 text-sm font-medium text-[#A9C731]">{t(about.eyebrow)}</p>
+          <p className="mb-4 text-sm font-medium text-[var(--primary)]">{t(about.eyebrow)}</p>
           <h2 className="text-balance text-3xl font-semibold uppercase tracking-[-0.035em] sm:text-4xl lg:text-5xl">{t(title)}</h2>
           <p className="mt-4 text-pretty leading-7 text-muted-foreground">{t(about.intro)}</p>
           <p className="mt-4 text-pretty leading-7 text-muted-foreground">{t(about.description)}</p>
@@ -79,7 +79,7 @@ export function About({
             ))}
           </Stagger>
 
-          <Link href={ctaHref} className={cn(buttonVariants({ size: "lg" }), "mt-8 h-11 gap-2 rounded-full px-6 !text-white dark:!bg-[#A9C731]")}>
+          <Link href={ctaHref} className={cn(buttonVariants({ size: "lg" }), "mt-8 h-11 gap-2 rounded-full px-6 !text-white dark:!bg-[var(--primary)]")}>
             {t(ctaLabel)}
             <ArrowRight className="size-4" />
           </Link>
