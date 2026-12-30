@@ -213,7 +213,7 @@ html.dark {
     z-index: -1;
     pointer-events: none;
     background-color: #0e0101;
-    opacity: 0.1;
+    opacity: 1;
     background-image: linear-gradient(45deg, #ffffff 50%, #0e0101 50%);
     background-size: 7px 7px;
     -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 75%);
