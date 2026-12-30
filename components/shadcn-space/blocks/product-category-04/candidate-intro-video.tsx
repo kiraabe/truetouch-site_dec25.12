@@ -51,7 +51,7 @@ export function CandidateIntroVideo({ candidate }: { candidate: CandidateSummary
       <Dialog.Root open={showVideo} onOpenChange={setShowVideo}>
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
-          <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 w-[min(960px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background p-4 text-foreground shadow-2xl outline-none transition duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:p-6">
+          <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 w-[min(960px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background p-4 text-foreground shadow-2xl outline-none transition duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:p-6 max-[1025px]:inset-0 max-[1025px]:flex max-[1025px]:h-dvh max-[1025px]:w-full max-[1025px]:translate-x-0 max-[1025px]:translate-y-0 max-[1025px]:flex-col max-[1025px]:rounded-none max-[1025px]:border-0 max-[1025px]:pb-[max(1rem,env(safe-area-inset-bottom))] max-[1025px]:pt-[max(1rem,env(safe-area-inset-top))]">
             <header className="mb-4 flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <Dialog.Title className="truncate text-lg font-semibold">{candidate.full_name}</Dialog.Title>
@@ -71,7 +71,7 @@ export function CandidateIntroVideo({ candidate }: { candidate: CandidateSummary
                 {t("Intro video could not be loaded.")}
               </p>
             ) : videoUrl ? (
-              <VideoPlayer className="w-full">
+              <VideoPlayer className="w-full max-[1025px]:flex max-[1025px]:min-h-0 max-[1025px]:flex-1 max-[1025px]:flex-col">
                 <VideoPlayerContent
                   poster={candidate.profile_picture_url}
                   preload="none"
@@ -79,7 +79,7 @@ export function CandidateIntroVideo({ candidate }: { candidate: CandidateSummary
                   autoPlay
                   muted
                   onError={() => setError(true)}
-                  className="max-h-[min(68dvh,720px)] w-full aspect-video object-contain"
+                  className="max-h-[min(68dvh,720px)] w-full aspect-video object-contain max-[1025px]:aspect-auto max-[1025px]:max-h-none max-[1025px]:min-h-0 max-[1025px]:flex-1"
                 />
                 <VideoPlayerControlBar>
                   <VideoPlayerPlayButton />
