@@ -111,7 +111,7 @@ const DaySky = ({ active, isCovered, reduceMotion }: DaySkyProps) => {
               repeat: Infinity,
               delay: index * 0.2,
             }}
-            className={cn("absolute size-0.5 rounded-full bg-white", star)}
+            className={cn("absolute size-1 rounded-full bg-white", star)}
           />
         ))}
       </motion.div>
