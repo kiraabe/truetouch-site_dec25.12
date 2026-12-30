@@ -112,7 +112,6 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
 
           <div className="absolute inset-0 bg-linear-to-r from-black/45 via-black/20 to-transparent" />
           <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/20" />
-          <div className="dark-hexagon-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col justify-end px-4 py-4 sm:px-6 md:justify-center lg:px-8">

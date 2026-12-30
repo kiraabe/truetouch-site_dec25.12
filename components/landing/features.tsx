@@ -23,7 +23,7 @@ export function Features() {
   const { t } = useLocalization()
 
   return (
-    <Section id="features">
+    <Section id="features" className="dark-hexagon-pattern">
       {/* Section Heading */}
       <Reveal>
         <SectionHeading
