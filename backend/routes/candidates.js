@@ -12,6 +12,7 @@ const { arabicFor, wantsArabic } = require('../lib/translation/store');
 const { agreeAr, nationalityAr } = require('../lib/translation/glossary-ar');
 
 const PHOTO_DIR = 'candidates/profile_pictures';
+const PASSPORT_DIR = 'candidates/passport_images';
 const VIDEO_DIR = 'candidates/intro_videos';
 
 // Only candidates the admin marks "available" and that have a photo are public.
@@ -29,10 +30,10 @@ const LIST_COLUMNS = `
 const DETAIL_COLUMNS = `${LIST_COLUMNS},
   marital_status, education_level, language_skills, city, country,
   experience, experience_entries, experience_country, experience_years`;
-const CV_COLUMNS = `${DETAIL_COLUMNS}, date_of_birth, phone_number, passport_number,
-  passport_issue_date, passport_expiry_date, weight, height,
-  contracted_person_name, contracted_person_title,
-  contracted_person_address, contracted_person_phone, number_of_children`;
+const CV_DETAIL_COLUMNS = `${DETAIL_COLUMNS}, passport_number, passport_issue_date,
+  passport_expiry_date, passport_image, number_of_children, contracted_person_name,
+  contracted_person_title, contracted_person_address, contracted_person_phone`;
+const CV_COLUMNS = `${CV_DETAIL_COLUMNS}, date_of_birth, phone_number, weight, height`;
 
 const listTexts = (r) => [
   r.profession, r.location, r.preferred_work_country, r.religion, r.nationality, r.gender,
@@ -139,7 +140,7 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
   if (!UUID_RE.test(id)) return res.status(404).json({ error: 'Candidate not found' });
 
   const { rows } = await db.query(
-    `SELECT ${DETAIL_COLUMNS} FROM candidates
+    `SELECT ${CV_DETAIL_COLUMNS} FROM candidates
      WHERE candidate_id = $1 AND LOWER(TRIM(status)) = 'available'`,
     [id],
   );
@@ -173,6 +174,17 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
     country: ar(r.country),
     experience: r.experience ? ar(r.experience) : null,
     experience_entries: experienceEntries,
+    passport_number: r.passport_number ?? null,
+    passport_issue_date: r.passport_issue_date ?? null,
+    passport_expiry_date: r.passport_expiry_date ?? null,
+    passport_image_url: resolveFileUrl(r.passport_image, PASSPORT_DIR),
+    number_of_children: r.number_of_children ?? null,
+    emergency_contact: {
+      name: r.contracted_person_name ?? null,
+      title: r.contracted_person_title ?? null,
+      address: r.contracted_person_address ?? null,
+      phone: r.contracted_person_phone ?? null,
+    },
     cv_url: config.exposeCandidateCv ? `/api/candidates/${r.id}/cv` : null,
   });
 }));
@@ -195,6 +207,7 @@ router.get('/candidates/:id/cv', cvLimiter, asyncHandler(async (req, res) => {
   const pdf = await generateCandidateCv(
     { ...r, name: r.full_name, job_category: r.profession, current_location: r.location },
     directFileUrl(r.profile_picture, PHOTO_DIR),
+    directFileUrl(r.passport_image, PASSPORT_DIR),
   );
   res.set({
     'Content-Type': 'application/pdf',

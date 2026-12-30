@@ -5,9 +5,11 @@ process.env.NODE_ENV = 'test';
 process.env.DATABASE_URL = 'postgres://u:p@localhost:5432/x';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { Jimp } = require('jimp');
 
 // Replace the DB layer with canned rows so no real database is touched.
 const calls = [];
+let passportImage = 'passport.png';
 const dbPath = require.resolve('../lib/db');
 const mockDb = {
   pool: { end: async () => {} },
@@ -32,7 +34,7 @@ const mockDb = {
       profile_picture: null, intro_video: 'intro-clip.mp4',
       date_of_birth: new Date('1975-01-01'), phone_number: '+251919732332',
       passport_number: 'ES0009963', passport_issue_date: new Date('2004-07-12'),
-      passport_expiry_date: new Date('2009-07-11'), weight: '123.0', height: '134.0',
+      passport_expiry_date: new Date('2009-07-11'), passport_image: passportImage, weight: '123.0', height: '134.0',
       monthly_salary: '1244.00', monthly_salary_currency: 'LYD', number_of_children: 2,
       experience: 'With experience', experience_entries: [{ country: 'Brazil', years: 3 }], experience_country: 'Brazil', experience_years: 3,
       contracted_person_name: 'Kirubel Abebe', contracted_person_title: 'bro',
@@ -92,7 +94,7 @@ test('testimonials resolve avatars', async () => {
   assert.equal(body.data[0].avatar_url, 'https://files.example.com/uploads/testimonials/x.png');
 });
 
-test('candidate SQL never selects private columns', async () => {
+test('candidate list keeps private CV columns out of public results', async () => {
   const { body } = await get('/api/candidates');
   assert.equal(body.data[0].intro_video_url, 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4');
   assert.equal(body.data[0].monthly_salary, '1244.00');
@@ -100,10 +102,8 @@ test('candidate SQL never selects private columns', async () => {
   const listSql = calls.filter((c) => /FROM candidates/.test(c.sql) && !/COUNT/.test(c.sql)).at(-1).sql;
   assert.match(listSql, /monthly_salary\b/);
   assert.match(listSql, /monthly_salary_currency\b/);
-  await get('/api/candidates/22222222-2222-2222-2222-222222222222');
-  const sql = calls.filter((c) => /FROM candidates/.test(c.sql)).map((c) => c.sql).join('\n');
-  for (const secret of ['passport_number', 'phone_number', 'medical_status', 'password_hash', 'SELECT *']) {
-    assert.ok(!sql.includes(secret), `SQL must not contain ${secret}`);
+  for (const secret of ['passport_number', 'passport_image', 'phone_number', 'medical_status', 'password_hash', 'SELECT *']) {
+    assert.ok(!listSql.includes(secret), `List SQL must not contain ${secret}`);
   }
 });
 
@@ -130,26 +130,56 @@ test('candidate detail shapes skills, languages and cv', async () => {
   assert.equal(body.intro_video_url, 'https://files.example.com/uploads/candidates/intro_videos/intro-clip.mp4');
   assert.equal(body.experience, 'With experience');
   assert.deepEqual(body.experience_entries, [{ country: 'Brazil', years: 3 }]);
+  assert.equal(body.passport_number, 'ES0009963');
+  assert.equal(body.passport_image_url, 'https://files.example.com/uploads/candidates/passport_images/passport.png');
+  assert.equal(body.number_of_children, 2);
+  assert.deepEqual(body.emergency_contact, {
+    name: 'Kirubel Abebe', title: 'bro', address: 'Avenida Paulista, 1000', phone: '0919747309',
+  });
   assert.equal(body.cv_url, '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
-  for (const privateField of ['phone_number', 'date_of_birth', 'passport_number', 'passport_issue_date', 'passport_expiry_date', 'weight', 'height', 'number_of_children', 'contracted_person_name', 'contracted_person_phone']) {
+  for (const privateField of ['phone_number', 'date_of_birth', 'weight', 'height']) {
     assert.equal(privateField in body, false);
   }
   const detailSql = calls.filter((call) => /FROM candidates/.test(call.sql)).at(-1).sql;
   assert.match(detailSql, /experience_entries/);
-  for (const privateColumn of ['phone_number', 'passport_number', 'weight', 'number_of_children', 'contracted_person_name']) {
-    assert.ok(!detailSql.includes(privateColumn), `Public profile query must not select ${privateColumn}`);
+  for (const column of ['passport_number', 'passport_issue_date', 'passport_expiry_date', 'passport_image', 'number_of_children', 'contracted_person_name', 'contracted_person_title', 'contracted_person_address', 'contracted_person_phone']) {
+    assert.ok(detailSql.includes(column), `Profile query must select ${column}`);
+  }
+  for (const privateColumn of ['phone_number', 'weight', 'height']) {
+    assert.ok(!detailSql.includes(privateColumn), `Profile query must not select ${privateColumn}`);
   }
   assert.ok(!detailSql.includes('date_of_birth,'), 'Public profile query must not select the date of birth');
 });
 
-test('candidate CV includes the detailed fields without password or medical data', async () => {
-  const response = await fetch(base + '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type'), /application\/pdf/);
-  assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
+test('candidate CV includes the passport image page and saved CV fields', async () => {
+  const originalFetch = global.fetch;
+  const passportPng = await new Jimp({ width: 2, height: 2, color: 0xffffffff }).getBuffer('image/png');
+  global.fetch = async (input, options) => {
+    if (String(input).includes('/uploads/candidates/passport_images/')) {
+      return new Response(passportPng, { headers: { 'content-type': 'image/png' } });
+    }
+    return originalFetch(input, options);
+  };
+  let responseWithImage;
+  let responseWithoutImage;
+  try {
+    responseWithImage = await originalFetch(base + '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
+    passportImage = null;
+    responseWithoutImage = await originalFetch(base + '/api/candidates/22222222-2222-2222-2222-222222222222/cv');
+  } finally {
+    passportImage = 'passport.png';
+    global.fetch = originalFetch;
+  }
+  assert.equal(responseWithImage.status, 200);
+  assert.match(responseWithImage.headers.get('content-type'), /application\/pdf/);
+  const pdfWithImage = Buffer.from(await responseWithImage.arrayBuffer());
+  const pdfWithoutImage = Buffer.from(await responseWithoutImage.arrayBuffer());
+  assert.equal(pdfWithImage.subarray(0, 5).toString(), '%PDF-');
+  const countPages = (pdf) => (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length;
+  assert.equal(countPages(pdfWithImage), countPages(pdfWithoutImage) + 1);
   const sql = calls.filter((call) => /FROM candidates/.test(call.sql)).at(-1).sql;
   for (const field of [
-    'date_of_birth', 'phone_number', 'passport_number', 'passport_issue_date', 'passport_expiry_date',
+    'date_of_birth', 'phone_number', 'passport_number', 'passport_issue_date', 'passport_expiry_date', 'passport_image',
     'weight', 'height', 'monthly_salary', 'monthly_salary_currency', 'number_of_children',
     'experience_entries', 'contracted_person_name', 'contracted_person_title',
     'contracted_person_address', 'contracted_person_phone',

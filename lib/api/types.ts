@@ -89,5 +89,16 @@ export interface CandidateProfile extends CandidateSummary {
   country: string | null
   experience: string | null
   experience_entries: { country: string | null; years: string | number | null }[]
+  passport_number: string | null
+  passport_issue_date: string | null
+  passport_expiry_date: string | null
+  passport_image_url: string | null
+  number_of_children: string | number | null
+  emergency_contact: {
+    name: string | null
+    title: string | null
+    address: string | null
+    phone: string | null
+  }
   cv_url: string | null
 }

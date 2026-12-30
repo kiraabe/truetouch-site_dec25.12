@@ -83,6 +83,8 @@ const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateS
   const salary = summary.monthly_salary == null
     ? null
     : `${summary.monthly_salary} ${summary.monthly_salary_currency ?? ""}`.trim() || null;
+  const formatDate = (value: string | null) =>
+    value ? new Date(value).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : null
   const facts = [
     { label: "Nationality", value: summary.nationality },
     {
@@ -98,6 +100,19 @@ const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateS
     { label: "Marital status", value: profile?.marital_status },
     { label: "Preferred work country", value: summary.preferred_work_country },
     { label: "Monthly salary", value: salary },
+    { label: "Passport number", value: profile?.passport_number },
+    { label: "Passport issue date", value: formatDate(profile?.passport_issue_date ?? null) },
+    { label: "Passport expiry date", value: formatDate(profile?.passport_expiry_date ?? null) },
+    {
+      label: "Number of children",
+      value: profile?.number_of_children == null ? null : String(profile.number_of_children),
+    },
+  ].filter(({ value }) => Boolean(value?.trim()));
+  const emergencyContact = [
+    { label: "Name", value: profile?.emergency_contact.name },
+    { label: "Title", value: profile?.emergency_contact.title },
+    { label: "Address", value: profile?.emergency_contact.address },
+    { label: "Phone", value: profile?.emergency_contact.phone },
   ].filter(({ value }) => Boolean(value?.trim()));
 
   return (
@@ -132,6 +147,34 @@ const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateS
                 </div>
               ))}
             </dl>
+          )}
+
+          {emergencyContact.length > 0 && (
+            <section className="rounded-xl border p-4">
+              <h3 className="text-sm font-semibold">{t("Emergency contact")}</h3>
+              <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                {emergencyContact.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt className="text-muted-foreground">{t(label)}</dt>
+                    <dd className="mt-1 font-medium text-foreground">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          {profile?.passport_image_url && (
+            <section className="space-y-3">
+              <h3 className="text-sm font-semibold">{t("Passport image")}</h3>
+              <div className="max-w-sm overflow-hidden rounded-xl border bg-muted">
+                <DbImage
+                  src={profile.passport_image_url}
+                  alt={t("Passport image")}
+                  hideIfBroken
+                  className="max-h-[28rem] w-full object-contain"
+                />
+              </div>
+            </section>
           )}
 
           {loading && <Skeleton className="h-4 w-40" />}

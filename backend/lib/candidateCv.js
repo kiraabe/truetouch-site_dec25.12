@@ -95,8 +95,24 @@ async function loadPhoto(url) {
         return null;
     }
 }
-async function generateCandidateCv(candidate, photoUrl) {
-    const photo = await loadPhoto(photoUrl);
+async function loadPassportImage(url) {
+    if (!url)
+        return null;
+    try {
+        const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+        if (!response.ok)
+            throw new Error(`HTTP ${response.status}`);
+        const image = await jimp_1.Jimp.read(Buffer.from(await response.arrayBuffer()));
+        image.scaleToFit({ w: 1200, h: 1600 });
+        return await image.getBuffer('image/jpeg');
+    }
+    catch (error) {
+        console.warn('[cv] passport image could not be loaded:', error.message);
+        return null;
+    }
+}
+async function generateCandidateCv(candidate, photoUrl, passportImageUrl) {
+    const [photo, passportImage] = await Promise.all([loadPhoto(photoUrl), loadPassportImage(passportImageUrl)]);
     const skills = (0, parse_1.parseList)(candidate.skill_level).map(clean).filter(Boolean);
     const languages = (0, parse_1.parseList)(candidate.language_skills).map(clean).filter(Boolean);
     const doc = new pdfkit_1.default({
@@ -304,9 +320,19 @@ async function generateCandidateCv(candidate, photoUrl) {
         ['Phone no', clean(candidate.contracted_person_phone)],
     ].filter(([, value]) => value);
     if (contractedContact.length) {
-        main.heading('Person contracted at the time of the accident');
+        main.heading('Emergency contact');
         main.grid(contractedContact);
         main.space();
+    }
+    if (passportImage) {
+        doc.addPage({ size: 'A4', margin: 0 });
+        doc.font('Helvetica-Bold').fontSize(16).fillColor(COLORS.header)
+            .text('PASSPORT IMAGE', PADDING, 32, { width: PAGE_WIDTH - PADDING * 2 });
+        doc.image(passportImage, PADDING, 72, {
+            fit: [PAGE_WIDTH - PADDING * 2, PAGE_HEIGHT - 112],
+            align: 'center',
+            valign: 'center',
+        });
     }
     doc.end();
     return finished;
