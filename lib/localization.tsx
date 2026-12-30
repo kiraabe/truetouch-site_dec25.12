@@ -131,7 +131,7 @@ const amharic: Record<string, string> = {
   "INDUSTRIES": "ዘርፎች",
   "Industries We Support": "የምንደግፋቸው ዘርፎች",
   "We provide cutting-edge recruitment and workforce management solutions for positions ranging from entry-level to executive across diverse industries. With our extensive knowledge, network, and expertise, we can match you with the ideal role.": "ከጀማሪ እስከ ከፍተኛ ደረጃ በተለያዩ ዘርፎች ዘመናዊ የምልመላና የሰው ኃይል አስተዳደር መፍትሔዎችን እንሰጣለን።",
-  "Domestic Helpers & Housekeeping": "የቤት ሠራተኞች እና ጽዳት",
+  "Domestic Help & Commercial Cleaning": "የቤት ሠራተኞች እና የንግድ ቦታዎች ጽዳት",
   "Childcare & Caregiving": "የሕፃናት እና አረጋውያን እንክብካቤ",
   "Culinary Professionals": "የምግብ ዝግጅት ባለሙያዎች",
   "Healthcare": "የጤና እንክብካቤ",

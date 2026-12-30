@@ -127,7 +127,7 @@ export const arabic: Record<string, string> = {
   "INDUSTRIES": "القطاعات",
   "Industries We Support": "القطاعات التي نخدمها",
   "We provide cutting-edge recruitment and workforce management solutions for positions ranging from entry-level to executive across diverse industries. With our extensive knowledge, network, and expertise, we can match you with the ideal role.": "نقدم حلول توظيف وإدارة كفاءات لمختلف المستويات والقطاعات، لنصلك بالمرشح المثالي بفضل خبرتنا وشبكتنا الواسعة.",
-  "Domestic Helpers & Housekeeping": "العمالة المنزلية والتدبير",
+  "Domestic Help & Commercial Cleaning": "المساعدة المنزلية والتنظيف التجاري",
   "Childcare & Caregiving": "رعاية الأطفال والمسنين",
   "Culinary Professionals": "خبراء الطهي والمطبخ",
   "Healthcare": "الرعاية الصحية",
