@@ -10,7 +10,6 @@ import { getCandidateFilterOptions } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useLocalization } from "@/lib/localization";
 
-const DESTINATIONS = ["Qatar", "Oman", "Saudi Arabia", "Kuwait", "Jordan", "UAE", "Bahrain", "Lebanon"];
 const CATEGORY_FALLBACK = ["Cleaners", "Electricians", "Housekeepers", "Kitchen helpers", "Laundry services", "Nannies and caregivers", "Waiters/waitresses", "Warehouse staff"];
 
 const segmentTriggerClass =
@@ -127,7 +126,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         label="Destination Country"
         placeholder="Any destination"
         value={country}
-        options={DESTINATIONS}
+        options={filterOptions?.preferredWorkCountries ?? []}
         translateOptions
         labels={labels}
         onChange={setCountry}
