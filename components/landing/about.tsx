@@ -52,7 +52,7 @@ export function About({
             <dl className="mt-10 grid grid-cols-2 gap-4">
               {about.stats.map((stat) => (
                 <div key={stat.label} className="rounded-2xl border bg-card px-4 py-8 text-center shadow-xs sm:px-6">
-                  <dd className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+                  <dd className="text-2xl font-bold tracking-tight text-primary dark:text-[#A9C731] sm:text-3xl">
                     <CountUp value={stat.value} />
                   </dd>
                   <dt className="mt-3 text-sm text-muted-foreground">{t(stat.label)}</dt>
