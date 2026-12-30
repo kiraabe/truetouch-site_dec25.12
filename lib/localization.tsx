@@ -136,6 +136,7 @@ const amharic: Record<string, string> = {
   "Childcare & Caregiving": "የሕፃናት እና አረጋውያን እንክብካቤ",
   "Culinary Professionals": "የምግብ ዝግጅት ባለሙያዎች",
   "Healthcare": "የጤና እንክብካቤ",
+  "Administrative & Office Support": "የአስተዳደርና የቢሮ ድጋፍ",
   "Elderly Care": "የአረጋውያን እንክብካቤ",
   "Commercial Services": "የንግድ አገልግሎቶች",
   "Transport & Logistics": "ትራንስፖርት እና ሎጂስቲክስ",

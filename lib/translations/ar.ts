@@ -132,6 +132,7 @@ export const arabic: Record<string, string> = {
   "Childcare & Caregiving": "رعاية الأطفال والمسنين",
   "Culinary Professionals": "خبراء الطهي والمطبخ",
   "Healthcare": "الرعاية الصحية",
+  "Administrative & Office Support": "الدعم الإداري والمكتبي",
   "Elderly Care": "رعاية المسنين",
   "Commercial Services": "الخدمات التجارية",
   "Transport & Logistics": "النقل والخدمات اللوجستية",
