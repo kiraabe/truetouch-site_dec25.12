@@ -156,7 +156,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
       <div className="hidden flex-col md:flex">
         <div
           className={cn(
-            "flex items-center rounded-full bg-background p-1 text-foreground shadow-2xl ring-0 ring-[var(--primary)] transition-shadow duration-500",
+            "dark-hexagon-pattern flex items-center rounded-full bg-background p-1 text-foreground shadow-2xl ring-0 ring-[var(--primary)] transition-shadow duration-500",
             isHighlighted && "ring-4",
           )}
         >
@@ -164,7 +164,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 rounded-2xl bg-background p-2 text-foreground shadow-2xl md:hidden">
+      <div className="dark-hexagon-pattern flex flex-col gap-2 rounded-2xl bg-background p-2 text-foreground shadow-2xl md:hidden">
         {form}
       </div>
     </div>
