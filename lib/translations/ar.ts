@@ -161,6 +161,7 @@ export const arabic: Record<string, string> = {
   "Supported at every airport step.": "مرافقة في كل خطوة بالمطار.",
   "From the terminal to the gate, our team keeps candidates informed as they travel.": "من الصالة إلى البوابة، يتابع فريقنا المرشحين باستمرار.",
   "Five candidates in blue headscarves in front of the airport terminal": "خمس مرشحات بأغطية رأس زرقاء أمام صالة المطار",
+  "Seven candidates in blue headscarves holding travel documents": "سبع مرشحات بأغطية رأس زرقاء يحملن وثائق السفر",
   "Select a panel to explore the roles we support.": "اختر لوحة لاستعراض الوظائف التي ندعمها.",
 
   "View profile": "عرض الملف الشخصي",

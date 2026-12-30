@@ -60,6 +60,10 @@ const roles = [
     image: "/images/who-we-help-9.webp",
     alt: "Candidate holding a passport outside an airport terminal",
   },
+  {
+    image: "/images/gallery-travel-team.webp",
+    alt: "Seven candidates in blue headscarves holding travel documents",
+  },
 ]
 
 // Ring geometry in pixels at full size. The whole ring is scaled down on narrow screens.

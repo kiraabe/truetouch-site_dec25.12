@@ -164,6 +164,7 @@ const amharic: Record<string, string> = {
   "Supported at every airport step.": "በሁሉም የአየር ማረፊያ ደረጃ ድጋፍ።",
   "From the terminal to the gate, our team keeps candidates informed as they travel.": "ከተርሚናል እስከ በር ቡድናችን እጩዎችን እየመራ ያግዛል።",
   "Five candidates in blue headscarves in front of the airport terminal": "በተርሚናሉ ፊት ሰማያዊ መሸፈኛ የለበሱ አምስት እጩዎች",
+  "Seven candidates in blue headscarves holding travel documents": "ሰማያዊ መሸፈኛ የለበሱ ሰባት እጩዎች የጉዞ ሰነዶችን ይዘው",
   "Select a panel to explore the roles we support.": "የምንደግፋቸውን ሥራዎች ለማየት አንዱን ይምረጡ።",
   "View profile": "መገለጫ ይመልከቱ",
   "AVAILABLE CANDIDATES": "ያሉ እጩዎች",
