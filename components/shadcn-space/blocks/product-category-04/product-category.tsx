@@ -36,7 +36,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
   return (
     <section
       id="candidates"
-      className="scroll-mt-16 border-t py-12 md:py-20 lg:py-24 bg-background overflow-hidden dark:bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] dark:[background-size:20px_20px]"
+      className="scroll-mt-16 border-t py-12 md:py-20 lg:py-24 bg-background overflow-hidden dark-pattern"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
         <div className="flex flex-col gap-8">

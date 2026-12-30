@@ -19,7 +19,7 @@ export function Faqs() {
   const { t } = useLocalization()
 
   return (
-    <Section id="faqs" className="border-t py-20 sm:py-24">
+    <Section id="faqs" className="dark-pattern border-t py-20 sm:py-24">
       <Reveal>
         <SectionHeading
           eyebrow="FAQS"

@@ -134,7 +134,7 @@ export function ContactSection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="contact" className={`bg-white py-10 text-gray-950 sm:py-16 lg:py-20 dark:bg-background dark:text-foreground`}>
+      <section id="contact" className={`dark-pattern bg-white py-10 text-gray-950 sm:py-16 lg:py-20 dark:bg-background dark:text-foreground`}>
         <div className="mx-auto w-full max-w-7xl px-4 lg:px-8 xl:px-16">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
@@ -219,23 +219,24 @@ export function ContactSection() {
             </div>
           </div>
         </div>
-
-        <div aria-live="polite">
-          {toast && (
-            <motion.div
-              initial={{ opacity: 0, y: -24 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="fixed top-4 end-4 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-950 shadow-lg dark:border-border dark:bg-popover dark:text-popover-foreground"
-            >
-              {toast.ok ? <CircleCheck className="size-4 shrink-0" /> : <CircleX className="size-4 shrink-0 text-destructive" />}
-              <div className="flex flex-col gap-1">
-                <p className="font-medium">{toast.title}</p>
-                <p className={muted}>{toast.text}</p>
-              </div>
-            </motion.div>
-          )}
-        </div>
       </section>
+
+      {/* Outside the section so its background layer cannot trap the toast under the navbar. */}
+      <div aria-live="polite">
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: -24 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="fixed top-4 end-4 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-950 shadow-lg dark:border-border dark:bg-popover dark:text-popover-foreground"
+          >
+            {toast.ok ? <CircleCheck className="size-4 shrink-0" /> : <CircleX className="size-4 shrink-0 text-destructive" />}
+            <div className="flex flex-col gap-1">
+              <p className="font-medium">{toast.title}</p>
+              <p className={muted}>{toast.text}</p>
+            </div>
+          </motion.div>
+        )}
+      </div>
     </MotionConfig>
   )
 }

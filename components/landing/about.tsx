@@ -26,7 +26,7 @@ export function About({
   const { t } = useLocalization()
 
   return (
-    <Section id="about" className="scroll-mt-16 border-t py-20 sm:py-24 dark:bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] dark:[background-size:20px_20px]">
+    <Section id="about" className="scroll-mt-16 border-t py-20 sm:py-24 dark-pattern">
       <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
         <Reveal variant="slideLeft" className="lg:flex lg:h-full lg:flex-col lg:justify-between">
           <div className="relative">

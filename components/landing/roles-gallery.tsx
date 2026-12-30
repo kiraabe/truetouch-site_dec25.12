@@ -131,20 +131,22 @@ export function RolesGallery() {
   }, [])
 
   return (
-    <section className="border-t bg-background pt-20 sm:pt-24 dark:bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] dark:[background-size:20px_20px]">
-      <div className="mx-auto max-w-3xl px-6">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="TRAVEL SUPPORT"
-            title="Employees Travelling With Care."
-            description="See how our team prepares and supports candidates throughout their journey to their new workplace."
-          />
-        </Reveal>
+    <section className="border-t bg-background">
+      <div className="dark-pattern pt-20 sm:pt-24">
+        <div className="mx-auto max-w-3xl px-6">
+          <Reveal>
+            <SectionHeading
+              align="center"
+              eyebrow="TRAVEL SUPPORT"
+              title="Employees Travelling With Care."
+              description="See how our team prepares and supports candidates throughout their journey to their new workplace."
+            />
+          </Reveal>
+        </div>
       </div>
 
       <div ref={trackRef} className="h-[300vh]">
-        <div ref={stageRef} dir="ltr" className="sticky top-0 h-screen overflow-hidden [perspective:4000px]">
+        <div ref={stageRef} dir="ltr" className="dark-pattern sticky top-0 h-screen overflow-hidden [perspective:4000px]">
           <div ref={ringRef} className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]">
             {Array.from({ length: CARD_COUNT }, (_, index) => {
               const role = roles[index % roles.length]

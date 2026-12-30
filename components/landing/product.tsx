@@ -14,14 +14,8 @@ export function Product() {
   return (
     <Section
       id="product"
-      className="relative overflow-hidden border-t bg-[#F0F9F8] pt-16 dark:bg-background text-foreground sm:pt-24 lg:pt-28"
+      className="dark-pattern relative overflow-hidden border-t bg-[#F0F9F8] pt-16 dark:bg-background text-foreground sm:pt-24 lg:pt-28"
     >
-      {/* Background Radial Dot Pattern */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_100%)]"
-        aria-hidden="true"
-      />
-
       {/* Section Heading */}
       <Reveal>
         <SectionHeading
