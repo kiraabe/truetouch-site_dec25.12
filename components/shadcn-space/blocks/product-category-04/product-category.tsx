@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocalization, type Locale } from "@/lib/localization";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -14,11 +14,11 @@ import { CandidateCard } from "./candidate-card";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
-const HOME_PREVIEW_COUNT = 4;
 const loadCandidates = (locale: Locale) => {
   const params = new URLSearchParams(window.location.search);
+  const hasSearch = ["profession", "country", "skill"].some((key) => Boolean(params.get(key)));
   return getCandidates({
-    limit: 12,
+    limit: hasSearch ? 500 : 4,
     profession: params.get("profession") ?? undefined,
     country: params.get("country") ?? undefined,
     skill: params.get("skill") ?? undefined,
@@ -28,7 +28,20 @@ const loadCandidates = (locale: Locale) => {
 const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> | null } = {}) => {
   const { locale, t } = useLocalization();
   const [selected, setSelected] = useState<CandidateSummary | null>(null);
+  const [candidateQuery, setCandidateQuery] = useState("");
   const { data, loading, error } = useApi(() => loadCandidates(locale), [locale], initial);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const candidateParams = new URLSearchParams();
+    for (const key of ["profession", "country", "skill"]) {
+      const value = params.get(key);
+      if (value) candidateParams.set(key, value);
+    }
+    const query = candidateParams.toString();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCandidateQuery(query ? `?${query}` : "");
+  }, []);
 
   const all: CandidateSummary[] = data?.data ?? [];
   const visible = [...all].sort((a, b) => a.full_name.localeCompare(b.full_name));
@@ -49,7 +62,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
               descriptionSize="compact"
             />
             <div className="flex justify-end">
-              <Link href="/candidates/" className="group inline-flex items-center gap-2 text-sm font-medium">
+              <Link href={`/candidates/${candidateQuery}`} className="group inline-flex items-center gap-2 text-sm font-medium">
                 {t("See all")}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
               </Link>
@@ -59,10 +72,10 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
           <div className="w-full">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {loading &&
-                Array.from({ length: HOME_PREVIEW_COUNT }, (_, i) => (
+                Array.from({ length: 4 }, (_, i) => (
                   <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
                 ))}
-              {visible.slice(0, HOME_PREVIEW_COUNT).map((candidate, index) => (
+              {visible.slice(0, candidateQuery ? visible.length : 4).map((candidate, index) => (
                 <motion.div
                   key={candidate.id}
                   initial={{ opacity: 0, y: 20 }}

@@ -42,6 +42,16 @@ export default function CandidatesPage() {
   const [page, setPage] = React.useState(1)
   const [selected, setSelected] = React.useState<CandidateSummary | null>(null)
   const [retry, setRetry] = React.useState(0)
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFilters({
+      ...EMPTY_CANDIDATE_FILTERS,
+      professions: params.get("profession") ? [params.get("profession")!] : [],
+      countries: params.get("country") ? [params.get("country")!] : [],
+      skillLevels: params.get("skill") ? [params.get("skill")!] : [],
+    })
+  }, [])
   const { data, error, loading } = useApi(
     () => getCandidates({ limit: MAX_FETCH }, locale),
     [retry, locale]

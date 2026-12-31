@@ -37,7 +37,7 @@ export const matchesCandidateFilters = (
   (filters.countries.length === 0 ||
     filters.countries.includes(candidate.preferred_work_country ?? "")) &&
   (filters.skillLevels.length === 0 ||
-    filters.skillLevels.includes(candidate.skill_level)) &&
+    filters.skillLevels.some((skill) => candidate.skills.includes(skill))) &&
   (filters.age === null ||
     (candidate.age !== null &&
       candidate.age >= filters.age[0] &&
@@ -115,7 +115,7 @@ const DropdownMenu09 = ({
 
   const professions = collectFacet(candidates.map((c) => c.profession));
   const countries = collectFacet(candidates.map((c) => c.preferred_work_country));
-  const skillLevels = collectFacet(candidates.map((c) => c.skill_level));
+  const skillLevels = collectFacet(candidates.flatMap((candidate) => candidate.skills));
 
   const ages = candidates.flatMap((c) => (c.age === null ? [] : [c.age]));
   const ageBounds: [number, number] | null = ages.length
