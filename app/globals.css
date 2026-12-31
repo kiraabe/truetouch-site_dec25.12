@@ -215,7 +215,7 @@ html.dark {
     background-color: #0e0101;
     opacity: 0.1;
     background-image: linear-gradient(45deg, #ffffff 50%, #0e0101 50%);
-    background-size: 7px 7px;
+    background-size: 14px 14px;
     -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 75%);
     mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 75%);
     -webkit-mask-size: 100% 100%;
