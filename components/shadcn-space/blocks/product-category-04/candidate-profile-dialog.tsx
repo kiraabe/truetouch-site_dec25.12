@@ -10,7 +10,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { getCandidate } from "@/lib/api";
-import { apiUrl } from "@/lib/api/client";
+import { printCv } from "@/lib/cv-document";
 import type { CandidateProfile, CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { DbImage } from "@/components/ui/db-image";
@@ -180,7 +180,7 @@ const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateS
           {loading && <Skeleton className="h-4 w-40" />}
 
           <div className="flex flex-wrap gap-3">
-            <CvButton name={summary.full_name} url={profile?.cv_url ?? null} loading={loading} />
+            <CvButton profile={profile ?? null} loading={loading} />
             <a
               href={whatsappEnquiryUrl(summary, t)}
               target="_blank"
@@ -285,44 +285,29 @@ const Gallery = ({
   );
 };
 
-const fetchCvBlob = async (url: string) => {
-  const response = await fetch(apiUrl(url));
-  if (!response.ok) throw new Error("CV unavailable");
-  return await response.blob();
-};
-
 const CvButton = ({
-  name,
-  url,
+  profile,
   loading,
 }: {
-  name: string;
-  url: string | null;
+  profile: CandidateProfile | null;
   loading: boolean;
 }) => {
   const { t } = useLocalization();
   const [error, setError] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
 
-  if (loading && !url) return <Skeleton className="h-9 w-32" />;
+  if (loading && !profile) return <Skeleton className="h-9 w-32" />;
 
   const download = async () => {
-    if (!url) {
+    if (!profile) {
       setError(t("CV not available."));
       return;
     }
     setDownloading(true);
     setError(null);
     try {
-      const blob = await fetchCvBlob(url);
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = objectUrl;
-      link.download = t("${name} CV.pdf", { name });
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(objectUrl);
+      // The CV is laid out in English and Arabic, so always use the English values.
+      await printCv(await getCandidate(profile.id, "EN"));
     } catch {
       setError(t("CV could not be downloaded. Please try again."));
     } finally {
