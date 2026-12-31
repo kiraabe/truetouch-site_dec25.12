@@ -87,7 +87,7 @@ async function loadPhoto(url) {
         if (!response.ok)
             throw new Error(`HTTP ${response.status}`);
         const image = await jimp_1.Jimp.read(Buffer.from(await response.arrayBuffer()));
-        image.cover({ w: 360, h: 360 });
+        image.scaleToFit({ w: 1200, h: 1600 });
         return await image.getBuffer('image/jpeg');
     }
     catch (error) {
@@ -146,10 +146,7 @@ async function generateCandidateCv(candidate, photoUrl, passportImageUrl) {
     const photoCenterY = BRAND_HEIGHT + (HEADER_HEIGHT - BRAND_HEIGHT) / 2;
     const radius = 50;
     if (photo) {
-        doc.save();
-        doc.circle(photoCenterX, photoCenterY, radius).clip();
-        doc.image(photo, photoCenterX - radius, photoCenterY - radius, { width: radius * 2, height: radius * 2 });
-        doc.restore();
+        doc.image(photo, photoCenterX - radius, photoCenterY - radius, { fit: [radius * 2, radius * 2], align: 'center', valign: 'center' });
     }
     else {
         const initials = clean(candidate.name)
@@ -164,7 +161,8 @@ async function generateCandidateCv(candidate, photoUrl, passportImageUrl) {
             .fillColor(COLORS.white)
             .text(initials, photoCenterX - radius, photoCenterY - 14, { width: radius * 2, align: 'center' });
     }
-    doc.circle(photoCenterX, photoCenterY, radius).lineWidth(3).stroke(COLORS.white);
+    if (!photo)
+        doc.circle(photoCenterX, photoCenterY, radius).lineWidth(3).stroke(COLORS.white);
     const nameX = SIDEBAR_WIDTH + PADDING;
     const nameWidth = PAGE_WIDTH - nameX - PADDING;
     doc.font('Helvetica-Bold').fontSize(25).fillColor(COLORS.white);

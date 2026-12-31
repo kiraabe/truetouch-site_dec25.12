@@ -185,7 +185,7 @@ export default function CandidatesPage() {
                 key={index}
                 className={
                   view === "grid"
-                    ? "aspect-[4/3] w-full rounded-2xl"
+                    ? "aspect-[35/45] w-full rounded-2xl"
                     : "h-24 w-full rounded-2xl"
                 }
               />

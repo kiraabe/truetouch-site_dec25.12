@@ -1,6 +1,6 @@
 "use client"
 
-import { DbImage } from "@/components/ui/db-image"
+import { PassportPhoto } from "./passport-photo"
 import { CandidateIntroVideo } from "./candidate-intro-video"
 import type { CandidateSummary } from "@/lib/api"
 import { useLocalization } from "@/lib/localization"
@@ -35,15 +35,10 @@ export function CandidateCard({
         onClick={() => onSelect(candidate)}
         aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.full_name })}
         className={`relative block shrink-0 overflow-hidden rounded-2xl bg-muted text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-          view === "list" ? "aspect-[4/3] w-40 sm:w-64 lg:w-80" : "aspect-[4/3] w-full"
+          view === "list" ? "aspect-[35/45] w-28 sm:w-40" : "aspect-[35/45] w-full"
         }`}
       >
-        <DbImage
-          src={candidate.profile_picture_url}
-          alt={candidate.full_name}
-          hideIfBroken
-          className="h-full w-full object-contain"
-        />
+        <PassportPhoto src={candidate.profile_picture_url} alt={candidate.full_name} />
         {candidate.status && (
           <span className="absolute start-4 top-4 z-10 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium capitalize text-emerald-800 shadow-sm dark:bg-emerald-950 dark:text-emerald-300">
             {t(candidate.status.charAt(0).toUpperCase() + candidate.status.slice(1))}
