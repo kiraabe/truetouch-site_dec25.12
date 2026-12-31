@@ -36,7 +36,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
   return (
     <section
       id="candidates"
-      className="scroll-mt-16 py-12 md:py-20 lg:py-24 bg-background overflow-hidden dark-pattern"
+      className="scroll-mt-16 border-t py-12 md:py-20 lg:py-24 bg-background overflow-hidden dark-pattern"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
         <div className="flex flex-col gap-8">
@@ -60,7 +60,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {loading &&
                 Array.from({ length: HOME_PREVIEW_COUNT }, (_, i) => (
-                  <Skeleton key={i} className="aspect-[35/45] w-full rounded-2xl" />
+                  <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
                 ))}
               {visible.slice(0, HOME_PREVIEW_COUNT).map((candidate, index) => (
                 <motion.div
