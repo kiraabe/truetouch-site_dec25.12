@@ -83,8 +83,9 @@ router.get('/candidates', asyncHandler(async (req, res) => {
   }
   const skill = typeof req.query.skill === 'string' ? req.query.skill.trim().slice(0, 100) : '';
   if (skill) {
-    params.push(`%${skill.replace(/[%_\\]/g, '\\$&')}%`);
-    where.push(`skill_level ILIKE $${params.length}`);
+    const escapedSkill = skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    params.push(`(^|[,{}\\[\\]])\\s*"?${escapedSkill}"?\\s*([,{}\\[\\]]|$)`);
+    where.push(`skill_level ~* $${params.length}`);
   }
   const whereSql = where.join(' AND ');
 

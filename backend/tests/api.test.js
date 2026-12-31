@@ -112,8 +112,8 @@ test('candidate search filters by profession, destination and skill', async () =
   const list = calls.filter((call) => /FROM candidates/.test(call.sql) && !/COUNT/.test(call.sql)).at(-1);
   assert.match(list.sql, /LOWER\(TRIM\(job_category\)\) = LOWER\(\$1\)/);
   assert.match(list.sql, /LOWER\(TRIM\(preferred_work_country\)\) = LOWER\(\$2\)/);
-  assert.match(list.sql, /skill_level ILIKE \$3/);
-  assert.deepEqual(list.params, ['Chef', 'UAE', '%Meal Preparation%', 100, 0]);
+  assert.match(list.sql, /skill_level ~\* \$3/);
+  assert.deepEqual(list.params, ['Chef', 'UAE', '(^|[,{}\\[\\]])\\s*"?Meal Preparation"?\\s*([,{}\\[\\]]|$)', 100, 0]);
 });
 
 test('candidate filter options include parsed skill values', async () => {
